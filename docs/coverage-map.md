@@ -1,0 +1,97 @@
+# Coverage map data: Neuroscience
+
+Date: 2 Dec 2026.
+Repo: richardsondx/lean-neuroscience.
+Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
+Counts: Science in Lean covers 1. Other Lean work covers 0. Neither covers (the gap) 49. Total 50.
+
+Unverified note: Searches found sweeping Lean claims about neuroscience in fringe, self-published sources. None was a checkable public library, so none is counted here.
+
+## Neurons and ion channels (7)
+
+| # | Problem | Status | Source or rule |
+|---|---|---|---|
+| 1 | Ion channel open and closed toggle | Science in Lean covers | richardsondx/lean-neuroscience, Floor.lean landed file, ChannelState.toggle, toggle twice is the identity, proved |
+| 2 | Resting potential sign | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 3 | Sodium-potassium pump ratio | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 4 | Channel conductance step | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 5 | Myelin speeds conduction | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 6 | Axon diameter and speed | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 7 | Refractory period limit | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+
+## Action potentials and synapses (8)
+
+| # | Problem | Status | Source or rule |
+|---|---|---|---|
+| 8 | Hodgkin-Huxley gating form | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 9 | Threshold and the all-or-none spike | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 10 | Spike propagation speed | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 11 | Synaptic delay timing | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 12 | Excitatory and inhibitory signs | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 13 | Neurotransmitter clearance | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 14 | Short-term facilitation and depression | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 15 | Spike timing dependent plasticity window | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+
+## Circuits and networks (7)
+
+| # | Problem | Status | Source or rule |
+|---|---|---|---|
+| 16 | Feedforward and feedback motifs | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 17 | Lateral inhibition sharpens a signal | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 18 | Oscillation from an inhibition loop | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 19 | Network synchrony threshold | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 20 | Small world path length | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 21 | Firing rate from input, the f-I curve | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 22 | Balance of excitation and inhibition | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+
+## Sensory systems (7)
+
+| # | Problem | Status | Source or rule |
+|---|---|---|---|
+| 23 | Retina centre-surround response | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 24 | Tonotopic map in hearing | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 25 | Touch receptor density map | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 26 | Olfactory receptor code | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 27 | Colour opponent channels | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 28 | Motion direction tuning | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 29 | Sensory adaptation decay | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+
+## Motor systems and learning (7)
+
+| # | Problem | Status | Source or rule |
+|---|---|---|---|
+| 30 | Motor unit size order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 31 | Reflex arc path | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 32 | Cerebellar error correction | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 33 | Hebbian weight change sign | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 34 | Long-term potentiation persistence | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 35 | Reward prediction error signal | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 36 | Memory consolidation in sleep | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+
+## Brain regions and oscillations (7)
+
+| # | Problem | Status | Source or rule |
+|---|---|---|---|
+| 37 | Cortical layer input order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 38 | Hippocampal place cell map | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 39 | Brain wave band order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 40 | Sleep stage cycle order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 41 | Connectivity hub degree | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 42 | Lesion and deficit mapping | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 43 | Development pruning curve | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+
+## Measurement and disorders (7)
+
+| # | Problem | Status | Source or rule |
+|---|---|---|---|
+| 44 | Spike sorting cluster count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 45 | EEG source mixing problem | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 46 | fMRI blood signal lag | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 47 | Calcium imaging decay kernel | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 48 | Seizure spread pattern | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 49 | Dopamine loss in a Parkinson model | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 50 | Amyloid cascade steps | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+
+## Counting rule
+
+Rule: ours means a landed Science in Lean library states the bench task or a recorded schema form of that bench task's class. Other Lean means a named Lean project outside Science in Lean holds a library start for that bench domain. Neither means the rest. Each problem sits in exactly one set. Source: the bench is defined by Science in Lean for this field, from COVERAGE-NEUROSCIENCE.md and standard textbook structure, 2 Dec 2026. There is no OpenRSI bench for this field, and no external bench is implied.

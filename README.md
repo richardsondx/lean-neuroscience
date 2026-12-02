@@ -16,6 +16,19 @@ Neuroscience in Lean: checked definitions for neurons, channels, spikes, and cir
 | **ADJACENT** · [Physics in Lean](https://github.com/richardsondx/physics-in-lean) → · [Physlib](https://github.com/leanprover-community/physlib) → · [CSLib](https://github.com/leanprover/cslib) → · [lean-medicine](https://github.com/richardsondx/lean-medicine) → · [lean-biology](https://github.com/richardsondx/lean-biology) → |
 | Physics in Lean, Physlib, and CSLib cover physics and computer science. Medicine owns care and treatment, neuroscience owns brain mechanisms. This library is separate from all of them. It builds the checked layer for neurons, channels, spikes, and circuits. |
 
+## Coverage
+
+Neuroscience in Lean libraries: 1. This repo is the first library for this field in this program.
+
+The chart sorts the 50 bench problems for neuroscience, in 7 subfields. Each problem sits in exactly one set.
+
+- Neuroscience in Lean covers: 1 problem.
+- Other Lean work covers: 0 problems.
+- Neither covers (the gap): 49 problems.
+
+![Coverage chart: Neuroscience in Lean, other Lean work, and the gap](docs/coverage-chart.png)
+
+Rule: ours means a landed library in this repo states the bench task or a recorded form of that task's class. The bench is ours: no external bench exists for this field. Full list: docs/coverage-map.md.
 ## Part of Science in Lean
 
 This project is part of [Science in Lean](https://github.com/richardsondx/science-in-lean). Science in Lean builds the Lean libraries that the sciences need. Lean checks every definition in the program.

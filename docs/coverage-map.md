@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-neuroscience.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 1. Other Lean work covers 0. Neither covers (the gap) 49. Total 50.
+Counts: Science in Lean covers 5. Other Lean work covers 0. Neither covers (the gap) 45. Total 50.
 
 Unverified note: Searches found sweeping Lean claims about neuroscience in fringe, self-published sources. None was a checkable public library, so none is counted here.
 
@@ -12,10 +12,10 @@ Unverified note: Searches found sweeping Lean claims about neuroscience in fring
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
 | 1 | Ion channel open and closed toggle | Science in Lean covers | richardsondx/lean-neuroscience, Floor.lean landed file, ChannelState.toggle, toggle twice is the identity, proved |
-| 2 | Resting potential sign | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 3 | Sodium-potassium pump ratio | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 4 | Channel conductance step | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 5 | Myelin speeds conduction | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 2 | Resting potential sign | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02, restingPotential, restingPotential_negative, resting_below_threshold |
+| 3 | Sodium-potassium pump ratio | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02, naOutPerCycle, kInPerCycle, netChargeOut_positive, naOutAfter_gt_kInAfter |
+| 4 | Channel conductance step | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02, totalConductance, conductance_step, conductance_step_positive |
+| 5 | Myelin speeds conduction | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02, myelinatedSpeed, unmyelinatedSpeed, myelinated_faster, myelin_shortens_time |
 | 6 | Axon diameter and speed | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 7 | Refractory period limit | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 

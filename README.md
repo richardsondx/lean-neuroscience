@@ -22,9 +22,9 @@ Neuroscience in Lean libraries: 1. This repo is the first library for this field
 
 The chart sorts the 50 bench problems for neuroscience, in 7 subfields. Each problem sits in exactly one set.
 
-- Neuroscience in Lean covers: 1 problem.
+- Neuroscience in Lean covers: 5 problems.
 - Other Lean work covers: 0 problems.
-- Neither covers (the gap): 49 problems.
+- Neither covers (the gap): 45 problems.
 
 Who the other work is: no other Lean project was found for this field.
 

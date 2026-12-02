@@ -359,4 +359,208 @@ theorem spike_size_independent_of_strength (s₁ s₂ : Int)
 /-- The full spike height, peak minus resting, is 100 mV. -/
 theorem spike_height_eq : peakPotential - restingPotential = 100 := rfl
 
+/-! ## Problem 10: Spike propagation speed
+
+A spike travels along the axon at a fixed conduction speed.
+Distance covered is speed times time, so a faster axon
+covers more distance in the same time, and the arrival
+time over a fixed distance is shorter at a higher speed.
+In this textbook model the propagation speed is 25 m/s.
+-/
+
+/-- Spike propagation speed, in metres per second. -/
+def propagationSpeed : Nat := 25
+
+/-- Distance a spike covers at speed `v` in time `t`. -/
+def spikeDistance (v t : Nat) : Nat := v * t
+
+theorem propagationSpeed_eq : propagationSpeed = 25 := rfl
+
+theorem spikeDistance_eq (v t : Nat) : spikeDistance v t = v * t := rfl
+
+theorem spikeDistance_at_speed (t : Nat) :
+    spikeDistance propagationSpeed t = 25 * t := rfl
+
+theorem spikeDistance_four : spikeDistance propagationSpeed 4 = 100 := rfl
+
+theorem spikeDistance_zero_time (v : Nat) : spikeDistance v 0 = 0 := by
+  unfold spikeDistance; exact Nat.mul_zero v
+
+/-- A faster speed covers strictly more distance in a positive time. -/
+theorem faster_covers_more (v₁ v₂ t : Nat) (hv : v₁ < v₂) (ht : 0 < t) :
+    spikeDistance v₁ t < spikeDistance v₂ t := by
+  unfold spikeDistance; exact Nat.mul_lt_mul_of_pos_right hv ht
+
+/-- Distance is monotone in time at a fixed speed. -/
+theorem spikeDistance_mono_time (v t₁ t₂ : Nat) (h : t₁ ≤ t₂) :
+    spikeDistance v t₁ ≤ spikeDistance v t₂ := by
+  unfold spikeDistance; exact Nat.mul_le_mul_left v h
+
+/-- Doubling the travel time doubles the distance. -/
+theorem spikeDistance_double_time (v t : Nat) :
+    spikeDistance v (2 * t) = 2 * spikeDistance v t := by
+  unfold spikeDistance
+  rw [show v * (2 * t) = (v * 2) * t from (Nat.mul_assoc v 2 t).symm,
+    show v * 2 = 2 * v from Nat.mul_comm v 2, Nat.mul_assoc]
+
+/-- Over 100 metres, the spike at 25 m/s needs 4 time units
+    where a spike at 10 m/s needs 10, for the same distance. -/
+theorem propagation_faster_arrives_sooner :
+    4 < 10 ∧ spikeDistance propagationSpeed 4 = spikeDistance 10 10 := by
+  constructor
+  · omega
+  · rfl
+
+/-! ## Problem 11: Synaptic delay timing
+
+A chemical synapse adds a fixed delay between the arrival
+of a spike at the terminal and the response in the next
+cell. In this textbook model the delay is 1 millisecond
+per synapse, so a chain of `n` synapses adds `n` ms and
+delays add along the chain.
+-/
+
+/-- Synaptic delay per synapse, in milliseconds. -/
+def synapticDelayMs : Nat := 1
+
+/-- Total delay across a chain of `n` synapses. -/
+def chainDelay (n : Nat) : Nat := n * synapticDelayMs
+
+/-- Arrival time in the target cell for a spike leaving at `t`
+    across `n` synapses. -/
+def synapticArrival (t n : Nat) : Nat := t + chainDelay n
+
+theorem synapticDelay_pos : 0 < synapticDelayMs := by
+  unfold synapticDelayMs; omega
+
+theorem chainDelay_eq (n : Nat) : chainDelay n = n := by
+  unfold chainDelay synapticDelayMs; omega
+
+theorem chainDelay_zero : chainDelay 0 = 0 := rfl
+
+theorem chainDelay_three : chainDelay 3 = 3 := rfl
+
+theorem synapticArrival_eq (t n : Nat) : synapticArrival t n = t + n := by
+  unfold synapticArrival; rw [chainDelay_eq]
+
+/-- The response is strictly after the spike when the chain
+    has at least one synapse. -/
+theorem synapticArrival_after (t n : Nat) (h : 0 < n) :
+    t < synapticArrival t n := by
+  rw [synapticArrival_eq]; omega
+
+/-- Delays add: a chain split in two parts has the sum of
+    the two parts' delays. -/
+theorem chainDelay_add (a b : Nat) :
+    chainDelay (a + b) = chainDelay a + chainDelay b := by
+  rw [chainDelay_eq, chainDelay_eq, chainDelay_eq]
+
+/-- A longer chain never arrives earlier. -/
+theorem synapticArrival_mono (t n₁ n₂ : Nat) (h : n₁ ≤ n₂) :
+    synapticArrival t n₁ ≤ synapticArrival t n₂ := by
+  rw [synapticArrival_eq, synapticArrival_eq]; omega
+
+/-! ## Problem 12: Excitatory and inhibitory signs
+
+An excitatory synapse pushes the membrane potential up,
+an inhibitory synapse pushes it down. In this textbook
+model each excitatory input adds +1 unit and each
+inhibitory input adds -1 unit, so the net effect is the
+excitatory count minus the inhibitory count, positive
+when excitation wins and negative when inhibition wins.
+-/
+
+/-- Effect of one excitatory input, in units. -/
+def excitatoryEffect : Int := 1
+
+/-- Effect of one inhibitory input, in units. -/
+def inhibitoryEffect : Int := -1
+
+/-- Net effect of `e` excitatory and `i` inhibitory inputs. -/
+def netSynapticEffect (e i : Nat) : Int :=
+  (e : Int) * excitatoryEffect + (i : Int) * inhibitoryEffect
+
+theorem excitatory_positive : 0 < excitatoryEffect := by
+  unfold excitatoryEffect; omega
+
+theorem inhibitory_negative : inhibitoryEffect < 0 := by
+  unfold inhibitoryEffect; omega
+
+theorem netSynapticEffect_eq (e i : Nat) :
+    netSynapticEffect e i = (e : Int) - (i : Int) := by
+  unfold netSynapticEffect excitatoryEffect inhibitoryEffect; omega
+
+/-- Excitation alone gives a positive net effect. -/
+theorem excitation_alone_positive (e : Nat) (h : 0 < e) :
+    0 < netSynapticEffect e 0 := by
+  rw [netSynapticEffect_eq]; omega
+
+/-- Inhibition alone gives a negative net effect. -/
+theorem inhibition_alone_negative (i : Nat) (h : 0 < i) :
+    netSynapticEffect 0 i < 0 := by
+  rw [netSynapticEffect_eq]; omega
+
+/-- Equal excitatory and inhibitory counts cancel exactly. -/
+theorem equal_inputs_cancel (n : Nat) : netSynapticEffect n n = 0 := by
+  rw [netSynapticEffect_eq]; omega
+
+/-- The net effect is positive exactly when excitation wins. -/
+theorem net_positive_iff (e i : Nat) :
+    0 < netSynapticEffect e i ↔ i < e := by
+  rw [netSynapticEffect_eq]; constructor <;> intro h <;> omega
+
+/-- Adding one excitatory input raises the net effect by 1. -/
+theorem add_excitatory_raises (e i : Nat) :
+    netSynapticEffect (e + 1) i = netSynapticEffect e i + 1 := by
+  rw [netSynapticEffect_eq, netSynapticEffect_eq]; omega
+
+/-- Adding one inhibitory input lowers the net effect by 1. -/
+theorem add_inhibitory_lowers (e i : Nat) :
+    netSynapticEffect e (i + 1) = netSynapticEffect e i - 1 := by
+  rw [netSynapticEffect_eq, netSynapticEffect_eq]; omega
+
+/-! ## Problem 13: Neurotransmitter clearance
+
+After release, transmitter in the cleft is cleared, so the
+amount left falls over time and never rises. In this
+textbook model the amount starts at 80 units and halves
+at each clearance step, giving 40, 20, 10, and so on.
+-/
+
+/-- Transmitter amount left after `n` clearance steps,
+    starting from 80 units and halving each step. -/
+def transmitterAfter : Nat → Nat
+  | 0 => 80
+  | n + 1 => transmitterAfter n / 2
+
+theorem transmitterAfter_zero : transmitterAfter 0 = 80 := rfl
+
+theorem transmitterAfter_one : transmitterAfter 1 = 40 := rfl
+
+theorem transmitterAfter_two : transmitterAfter 2 = 20 := rfl
+
+theorem transmitterAfter_three : transmitterAfter 3 = 10 := rfl
+
+theorem transmitterAfter_four : transmitterAfter 4 = 5 := rfl
+
+/-- Each clearance step never raises the amount left. -/
+theorem transmitter_step_not_increase (n : Nat) :
+    transmitterAfter (n + 1) ≤ transmitterAfter n := by
+  show transmitterAfter n / 2 ≤ transmitterAfter n
+  exact Nat.div_le_self _ _
+
+/-- Clearance strictly lowers a positive even amount:
+    after one step from the start, 40 is below 80. -/
+theorem transmitter_clears : transmitterAfter 1 < transmitterAfter 0 := by
+  decide
+
+/-- The amount left never exceeds the starting amount. -/
+theorem transmitterAfter_le_start (n : Nat) : transmitterAfter n ≤ 80 := by
+  induction n with
+  | zero => exact Nat.le_refl 80
+  | succ k ih =>
+    calc transmitterAfter (k + 1) ≤ transmitterAfter k :=
+          transmitter_step_not_increase k
+      _ ≤ 80 := ih
+
 end Neuroscience.Core

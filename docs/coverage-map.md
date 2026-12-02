@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-neuroscience.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 9. Other Lean work covers 0. Neither covers (the gap) 41. Total 50.
+Counts: Science in Lean covers 13. Other Lean work covers 0. Neither covers (the gap) 37. Total 50.
 
 Unverified note: Searches found sweeping Lean claims about neuroscience in fringe, self-published sources. None was a checkable public library, so none is counted here.
 
@@ -25,10 +25,10 @@ Unverified note: Searches found sweeping Lean claims about neuroscience in fring
 |---|---|---|---|
 | 8 | Hodgkin-Huxley gating form | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave2, hhSodiumFactor, hhPotassiumFactor, hhSodium_mono_m, hhPotassium_mono, hhSodium_zero_of_m_zero, proved |
 | 9 | Threshold and the all-or-none spike | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave2, responsePotential, below_threshold_no_spike, response_all_or_none, spike_size_independent_of_strength, spike_height_eq, proved |
-| 10 | Spike propagation speed | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 11 | Synaptic delay timing | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 12 | Excitatory and inhibitory signs | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 13 | Neurotransmitter clearance | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 10 | Spike propagation speed | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave3, propagationSpeed, spikeDistance, faster_covers_more, propagation_faster_arrives_sooner, proved |
+| 11 | Synaptic delay timing | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave3, synapticDelayMs, chainDelay, synapticArrival, chainDelay_add, synapticArrival_after, proved |
+| 12 | Excitatory and inhibitory signs | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave3, excitatoryEffect, inhibitoryEffect, netSynapticEffect, net_positive_iff, equal_inputs_cancel, proved |
+| 13 | Neurotransmitter clearance | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave3, transmitterAfter, transmitterAfter_two, transmitter_step_not_increase, transmitterAfter_le_start, proved |
 | 14 | Short-term facilitation and depression | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 15 | Spike timing dependent plasticity window | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 

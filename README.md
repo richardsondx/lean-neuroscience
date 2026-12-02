@@ -6,6 +6,16 @@
 
 Neuroscience in Lean: checked definitions for neurons, channels, spikes, and circuits.
 
+## Where it sits
+
+| **UPSTREAM** · [Mathlib](https://github.com/leanprover-community/mathlib4) ↑ |
+| --- |
+| Mathlib gives the base: analysis and probability. This library builds on that base. |
+| **THIS PROGRAM** · [Science in Lean](https://github.com/richardsondx/science-in-lean) |
+| This library is one of the nine libraries of Science in Lean. The floor of neuroscience comes first. |
+| **ADJACENT** · [Physics in Lean](https://github.com/richardsondx/physics-in-lean) → · [Physlib](https://github.com/leanprover-community/physlib) → · [CSLib](https://github.com/leanprover/cslib) → · [lean-medicine](https://github.com/richardsondx/lean-medicine) → · [lean-biology](https://github.com/richardsondx/lean-biology) → |
+| Physics in Lean, Physlib, and CSLib cover physics and computer science. Medicine owns care and treatment, neuroscience owns brain mechanisms. This library is separate from all of them. It builds the checked layer for neurons, channels, spikes, and circuits. |
+
 ## Part of Science in Lean
 
 This project is part of [Science in Lean](https://github.com/richardsondx/science-in-lean). Science in Lean builds the Lean libraries that the sciences need. Lean checks every definition in the program.

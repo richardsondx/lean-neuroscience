@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-neuroscience.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 25. Other Lean work covers 0. Neither covers (the gap) 25. Total 50.
+Counts: Science in Lean covers 29. Other Lean work covers 0. Neither covers (the gap) 21. Total 50.
 
 Unverified note: Searches found sweeping Lean claims about neuroscience in fringe, self-published sources. None was a checkable public library, so none is counted here.
 
@@ -51,10 +51,10 @@ Unverified note: Searches found sweeping Lean claims about neuroscience in fring
 | 23 | Retina centre-surround response | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave6, centreSurroundResponse, uniform_light_no_response, bright_centre_positive, dark_centre_negative, centreSurround_swap, centreSurround_mono_centre, proved |
 | 24 | Tonotopic map in hearing | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave6, tonotopicPosition, tonotopicPosition_low, tonotopicPosition_high, higher_freq_closer_to_base, tonotopicPosition_antitone, proved |
 | 25 | Touch receptor density map | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave6, fingertipDensity, palmDensity, backDensity, touchSiteDensity, twoPointThreshold, fingertip_densest, touch_density_falls, fingertip_threshold_smallest, twoPointThreshold_antitone, proved |
-| 26 | Olfactory receptor code | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 27 | Colour opponent channels | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 28 | Motion direction tuning | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 29 | Sensory adaptation decay | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 26 | Olfactory receptor code | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave7, olfactoryCodeCount, odorantCode, olfactoryCodeCount_four, olfactoryCodeCount_grows, odorantCode_first_distinguishes, odorantCode_mono_first, proved |
+| 27 | Colour opponent channels | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave7, redGreenChannel, blueYellowChannel, redGreen_positive_iff, blueYellow_negative_of_yellow_wins, redGreen_swap, blueYellow_swap, proved |
+| 28 | Motion direction tuning | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave7, motionResponse, motionResponse_preferred, motionResponse_opposite, motionResponse_antitone, motion_tuning_prefers_closer, motionResponse_le_preferred, proved |
+| 29 | Sensory adaptation decay | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave7, adaptedResponse, adaptedResponse_two, adapted_step_not_increase, adaptation_decays, adaptedResponse_le_start, proved |
 
 ## Motor systems and learning (7)
 

@@ -10,6 +10,10 @@ Every proof in this file is complete.
 23. Retina centre-surround response
 24. Tonotopic map in hearing
 25. Touch receptor density map
+26. Olfactory receptor code
+27. Colour opponent channels
+28. Motion direction tuning
+29. Sensory adaptation decay
 -/
 
 namespace Neuroscience.Core
@@ -1166,5 +1170,232 @@ theorem twoPointThreshold_antitone (d₁ d₂ : Nat) (h : d₁ ≤ d₂)
     twoPointThreshold d₂ ≤ twoPointThreshold d₁ := by
   unfold twoPointThreshold
   exact Nat.div_le_div_left h hd
+
+/-! ## Problem 26: Olfactory receptor code
+
+An odorant is coded by the pattern of receptor types it
+activates, not by one receptor alone. Each receptor type
+is either active or inactive for a given odorant, so with
+`n` receptor types there are `2^n` possible patterns, in
+this textbook model counted by doubling for each added
+type. A single odorant's code is the weighted sum of its
+four receptor activities, with weights 1, 2, 4, and 8, so
+different activation patterns give different codes.
+-/
+
+/-- Number of possible activation patterns for `n`
+    receptor types: one pattern with no types, and twice
+    as many each time a type is added. -/
+def olfactoryCodeCount : Nat → Nat
+  | 0 => 1
+  | n + 1 => 2 * olfactoryCodeCount n
+
+/-- Code of one odorant from its four receptor activities
+    (each 0 or 1), with weights 1, 2, 4, and 8. -/
+def odorantCode (a b c d : Nat) : Nat := a + 2 * b + 4 * c + 8 * d
+
+theorem olfactoryCodeCount_zero : olfactoryCodeCount 0 = 1 := rfl
+
+theorem olfactoryCodeCount_one : olfactoryCodeCount 1 = 2 := rfl
+
+theorem olfactoryCodeCount_three : olfactoryCodeCount 3 = 8 := rfl
+
+theorem olfactoryCodeCount_four : olfactoryCodeCount 4 = 16 := rfl
+
+theorem olfactoryCodeCount_step (n : Nat) :
+    olfactoryCodeCount (n + 1) = 2 * olfactoryCodeCount n := rfl
+
+/-- Adding a receptor type strictly grows the code space. -/
+theorem olfactoryCodeCount_grows (n : Nat) :
+    olfactoryCodeCount n < olfactoryCodeCount (n + 1) := by
+  have h : 0 < olfactoryCodeCount n := by
+    induction n with
+    | zero => exact Nat.one_pos
+    | succ k ih => show 0 < 2 * olfactoryCodeCount k; omega
+  show olfactoryCodeCount n < 2 * olfactoryCodeCount n; omega
+
+/-- The code space never shrinks as receptor types are added. -/
+theorem olfactoryCodeCount_mono (n : Nat) :
+    olfactoryCodeCount n ≤ olfactoryCodeCount (n + 1) := by
+  exact Nat.le_of_lt (olfactoryCodeCount_grows n)
+
+theorem odorantCode_none : odorantCode 0 0 0 0 = 0 := rfl
+
+theorem odorantCode_first_only : odorantCode 1 0 0 0 = 1 := rfl
+
+theorem odorantCode_second_only : odorantCode 0 1 0 0 = 2 := rfl
+
+theorem odorantCode_all : odorantCode 1 1 1 1 = 15 := rfl
+
+/-- Two odorants that differ only in the first receptor
+    have different codes: the pattern, not one receptor
+    alone in isolation, is still read off the code. -/
+theorem odorantCode_first_distinguishes :
+    odorantCode 1 0 0 0 ≠ odorantCode 0 0 0 0 := by decide
+
+/-- Activating one more receptor never lowers the code. -/
+theorem odorantCode_mono_first (a₁ a₂ b c d : Nat) (h : a₁ ≤ a₂) :
+    odorantCode a₁ b c d ≤ odorantCode a₂ b c d := by
+  unfold odorantCode; omega
+
+/-! ## Problem 27: Colour opponent channels
+
+Colour is coded by opponent channels that subtract one
+cone signal from another: the red-green channel is the
+red signal minus the green signal, and the blue-yellow
+channel is the blue signal minus the yellow signal. A
+channel is positive when its first colour wins, negative
+when the opposing colour wins, and zero when the two
+signals balance, and swapping the inputs reverses the sign.
+-/
+
+/-- Red-green opponent channel: red minus green, in units. -/
+def redGreenChannel (red green : Nat) : Int := (red : Int) - (green : Int)
+
+/-- Blue-yellow opponent channel: blue minus yellow, in units. -/
+def blueYellowChannel (blue yellow : Nat) : Int :=
+  (blue : Int) - (yellow : Int)
+
+theorem redGreenChannel_eq (r g : Nat) :
+    redGreenChannel r g = (r : Int) - (g : Int) := rfl
+
+theorem blueYellowChannel_eq (b y : Nat) :
+    blueYellowChannel b y = (b : Int) - (y : Int) := rfl
+
+/-- Balanced red and green signals give a zero channel. -/
+theorem redGreen_balanced (n : Nat) : redGreenChannel n n = 0 := by
+  unfold redGreenChannel; omega
+
+theorem blueYellow_balanced (n : Nat) : blueYellowChannel n n = 0 := by
+  unfold blueYellowChannel; omega
+
+/-- The red-green channel is positive exactly when red wins. -/
+theorem redGreen_positive_iff (r g : Nat) :
+    0 < redGreenChannel r g ↔ g < r := by
+  unfold redGreenChannel; constructor <;> intro h <;> omega
+
+/-- The blue-yellow channel is negative when yellow wins. -/
+theorem blueYellow_negative_of_yellow_wins (b y : Nat) (h : b < y) :
+    blueYellowChannel b y < 0 := by
+  unfold blueYellowChannel; omega
+
+theorem redGreen_ten_four : redGreenChannel 10 4 = 6 := by
+  unfold redGreenChannel; decide
+
+theorem blueYellow_four_ten : blueYellowChannel 4 10 = -6 := by
+  unfold blueYellowChannel; decide
+
+/-- Swapping the inputs of an opponent channel reverses its sign. -/
+theorem redGreen_swap (r g : Nat) :
+    redGreenChannel g r = - redGreenChannel r g := by
+  unfold redGreenChannel; omega
+
+theorem blueYellow_swap (b y : Nat) :
+    blueYellowChannel y b = - blueYellowChannel b y := by
+  unfold blueYellowChannel; omega
+
+/-- The red-green channel is monotone in the red signal. -/
+theorem redGreen_mono_red (r₁ r₂ g : Nat) (h : r₁ ≤ r₂) :
+    redGreenChannel r₁ g ≤ redGreenChannel r₂ g := by
+  unfold redGreenChannel; omega
+
+/-! ## Problem 28: Motion direction tuning
+
+A motion sensitive neuron fires most for movement in its
+preferred direction and less as the movement direction
+turns away from the preferred one. In this textbook model
+the direction difference runs from 0 (preferred) to 100
+(the opposite direction, in scaled units) and the response
+is 100 minus the difference, so the response is largest
+at the preferred direction, zero in the opposite
+direction, and never grows as the difference grows.
+-/
+
+/-- Response to a direction difference from the preferred
+    direction, in scaled units from 0 to 100. -/
+def motionResponse (diff : Nat) : Nat := 100 - diff
+
+theorem motionResponse_eq (d : Nat) : motionResponse d = 100 - d := rfl
+
+/-- The response is largest, 100, at the preferred direction. -/
+theorem motionResponse_preferred : motionResponse 0 = 100 := rfl
+
+/-- The response is zero for the opposite direction. -/
+theorem motionResponse_opposite : motionResponse 100 = 0 := rfl
+
+theorem motionResponse_quarter : motionResponse 25 = 75 := rfl
+
+/-- A smaller direction difference gives a response at
+    least as large: tuning falls away from the preference. -/
+theorem motionResponse_antitone (d₁ d₂ : Nat) (h : d₁ ≤ d₂)
+    (h₂ : d₂ ≤ 100) :
+    motionResponse d₂ ≤ motionResponse d₁ := by
+  unfold motionResponse; omega
+
+/-- A strictly smaller difference, inside the range, gives
+    a strictly larger response. -/
+theorem motion_tuning_prefers_closer (d₁ d₂ : Nat) (h : d₁ < d₂)
+    (h₂ : d₂ ≤ 100) :
+    motionResponse d₂ < motionResponse d₁ := by
+  unfold motionResponse; omega
+
+/-- No direction gives a larger response than the preferred one. -/
+theorem motionResponse_le_preferred (d : Nat) :
+    motionResponse d ≤ motionResponse 0 := by
+  unfold motionResponse; omega
+
+/-- The preferred direction beats the opposite direction. -/
+theorem motion_preferred_beats_opposite :
+    motionResponse 100 < motionResponse 0 := by
+  unfold motionResponse; omega
+
+/-! ## Problem 29: Sensory adaptation decay
+
+Under a constant stimulus a sensory neuron's response
+decays over time: it adapts. In this textbook model the
+response starts at 96 units and halves at each step, giving
+48, 24, 12, and so on. The response never rises, never
+exceeds its starting value, and the first step already
+drops it strictly.
+-/
+
+/-- Adapted response after `n` steps of a constant
+    stimulus, starting from 96 units and halving each step. -/
+def adaptedResponse : Nat → Nat
+  | 0 => 96
+  | n + 1 => adaptedResponse n / 2
+
+theorem adaptedResponse_zero : adaptedResponse 0 = 96 := rfl
+
+theorem adaptedResponse_one : adaptedResponse 1 = 48 := rfl
+
+theorem adaptedResponse_two : adaptedResponse 2 = 24 := rfl
+
+theorem adaptedResponse_three : adaptedResponse 3 = 12 := rfl
+
+theorem adaptedResponse_four : adaptedResponse 4 = 6 := rfl
+
+/-- Each adaptation step never raises the response. -/
+theorem adapted_step_not_increase (n : Nat) :
+    adaptedResponse (n + 1) ≤ adaptedResponse n := by
+  show adaptedResponse n / 2 ≤ adaptedResponse n
+  exact Nat.div_le_self _ _
+
+/-- Adaptation strictly lowers the response at the first step. -/
+theorem adaptation_decays : adaptedResponse 1 < adaptedResponse 0 := by
+  decide
+
+/-- The adapted response never exceeds the starting response. -/
+theorem adaptedResponse_le_start (n : Nat) : adaptedResponse n ≤ 96 := by
+  induction n with
+  | zero => exact Nat.le_refl 96
+  | succ k ih =>
+    calc adaptedResponse (k + 1) ≤ adaptedResponse k :=
+          adapted_step_not_increase k
+      _ ≤ 96 := ih
+
+/-- After enough steps the response falls below half its start. -/
+theorem adaptedResponse_two_below_half :
+    adaptedResponse 2 < adaptedResponse 0 / 2 + 1 := by decide
 
 end Neuroscience.Core

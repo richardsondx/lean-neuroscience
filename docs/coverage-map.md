@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-neuroscience.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 17. Other Lean work covers 0. Neither covers (the gap) 33. Total 50.
+Counts: Science in Lean covers 21. Other Lean work covers 0. Neither covers (the gap) 29. Total 50.
 
 Unverified note: Searches found sweeping Lean claims about neuroscience in fringe, self-published sources. None was a checkable public library, so none is counted here.
 
@@ -38,10 +38,10 @@ Unverified note: Searches found sweeping Lean claims about neuroscience in fring
 |---|---|---|---|
 | 16 | Feedforward and feedback motifs | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave4, feedforwardDelay, feedbackDelay, feedforwardLoops, feedbackLoops, feedback_has_more_loops, feedback_arrives_later |
 | 17 | Lateral inhibition sharpens a signal | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave4, lateralOutput, lateralOutput_self, peak_output_positive, flank_output_negative, lateralOutput_mono_self, contrast_sharpened |
-| 18 | Oscillation from an inhibition loop | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 19 | Network synchrony threshold | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 20 | Small world path length | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 21 | Firing rate from input, the f-I curve | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 18 | Oscillation from an inhibition loop | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave5, loopActivity, loopActivity_period_two, loopActivity_alternates, loopActivity_sum_step, proved |
+| 19 | Network synchrony threshold | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave5, syncThreshold, isSynchronised, not_synchronised_below, synchronised_at_threshold, synchronised_mono, proved |
+| 20 | Small world path length | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave5, latticePath, smallWorldPath, smallWorld_le_lattice, smallWorld_shorter, smallWorldPath_mono, proved |
+| 21 | Firing rate from input, the f-I curve | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave5, rheobase, firingRate, firingRate_zero_of_le, firingRate_pos_of_gt, firingRate_mono, firingRate_step, proved |
 | 22 | Balance of excitation and inhibition | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 
 ## Sensory systems (7)

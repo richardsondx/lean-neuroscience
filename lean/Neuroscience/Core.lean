@@ -741,4 +741,187 @@ theorem contrast_sharpened (a b : Nat) :
     lateralOutput a b - lateralOutput b a = 2 * ((a : Int) - (b : Int)) := by
   unfold lateralOutput; omega
 
+/-! ## Problem 18: Oscillation from an inhibition loop
+
+Two neurons that inhibit each other cannot both stay active:
+when one is active it suppresses the other, and when the
+suppressed neuron recovers it suppresses the first in turn.
+The loop therefore alternates. In this textbook model the
+activity of the first neuron at step `n` is 1 on even steps
+and 0 on odd steps, so the activity has period two and
+never settles to a constant value.
+-/
+
+/-- Activity of the first neuron in the inhibition loop at
+    step `n`: 1 when `n` is even, 0 when `n` is odd. -/
+def loopActivity (n : Nat) : Nat := 1 - n % 2
+
+theorem loopActivity_zero : loopActivity 0 = 1 := rfl
+
+theorem loopActivity_one : loopActivity 1 = 0 := rfl
+
+theorem loopActivity_two : loopActivity 2 = 1 := rfl
+
+/-- The loop activity is always 0 or 1. -/
+theorem loopActivity_le_one (n : Nat) : loopActivity n ≤ 1 := by
+  unfold loopActivity; omega
+
+/-- The activity repeats after two steps: the loop has period two. -/
+theorem loopActivity_period_two (n : Nat) :
+    loopActivity (n + 2) = loopActivity n := by
+  unfold loopActivity; omega
+
+/-- Consecutive steps always differ: the loop never settles. -/
+theorem loopActivity_alternates (n : Nat) :
+    loopActivity (n + 1) ≠ loopActivity n := by
+  unfold loopActivity; omega
+
+/-- Exactly one of two consecutive steps is active, so the
+    two consecutive activities sum to 1. -/
+theorem loopActivity_sum_step (n : Nat) :
+    loopActivity n + loopActivity (n + 1) = 1 := by
+  unfold loopActivity; omega
+
+/-- After an even number of steps the first neuron is active again. -/
+theorem loopActivity_even (k : Nat) : loopActivity (2 * k) = 1 := by
+  unfold loopActivity; omega
+
+/-! ## Problem 19: Network synchrony threshold
+
+A network of coupled neurons synchronises only when the
+coupling between them is strong enough. Below a threshold
+coupling the neurons drift apart, and at or above the
+threshold they lock together. In this textbook model the
+threshold coupling is 5 units, synchrony is monotone in
+the coupling, and stronger coupling never breaks synchrony.
+-/
+
+/-- Coupling strength needed for the network to synchronise. -/
+def syncThreshold : Nat := 5
+
+/-- Whether a network with coupling `c` is synchronised. -/
+def isSynchronised (c : Nat) : Prop := syncThreshold ≤ c
+
+theorem syncThreshold_eq : syncThreshold = 5 := rfl
+
+/-- A coupling below the threshold does not synchronise. -/
+theorem not_synchronised_below (c : Nat) (h : c < syncThreshold) :
+    ¬ isSynchronised c := by
+  unfold isSynchronised; omega
+
+theorem not_synchronised_four : ¬ isSynchronised 4 := by
+  unfold isSynchronised syncThreshold; omega
+
+/-- A coupling at the threshold synchronises. -/
+theorem synchronised_at_threshold : isSynchronised syncThreshold := by
+  unfold isSynchronised; exact Nat.le_refl _
+
+theorem synchronised_five : isSynchronised 5 := by
+  unfold isSynchronised syncThreshold; omega
+
+/-- A coupling above the threshold synchronises. -/
+theorem synchronised_of_le (c : Nat) (h : syncThreshold ≤ c) :
+    isSynchronised c := h
+
+/-- Synchrony is monotone: if a coupling synchronises, any
+    stronger coupling synchronises too. -/
+theorem synchronised_mono (c₁ c₂ : Nat) (h : c₁ ≤ c₂)
+    (hs : isSynchronised c₁) : isSynchronised c₂ := by
+  unfold isSynchronised at *; omega
+
+/-! ## Problem 20: Small world path length
+
+In a regular lattice each node connects only to its near
+neighbours, so the typical path between two nodes is long.
+Adding a few long range shortcuts makes a small world
+network, where the typical path is much shorter. In this
+textbook model the lattice path over `n` nodes is `n / 2`
+steps and the small world path is `n / 4` steps, so the
+small world path is never longer and is strictly shorter
+for networks of at least two nodes.
+-/
+
+/-- Typical path length in a regular lattice of `n` nodes. -/
+def latticePath (n : Nat) : Nat := n / 2
+
+/-- Typical path length in a small world network of `n` nodes. -/
+def smallWorldPath (n : Nat) : Nat := n / 4
+
+theorem latticePath_twenty : latticePath 20 = 10 := rfl
+
+theorem smallWorldPath_twenty : smallWorldPath 20 = 5 := rfl
+
+theorem smallWorld_twenty_shorter :
+    smallWorldPath 20 < latticePath 20 := by
+  unfold smallWorldPath latticePath; omega
+
+/-- The small world path is never longer than the lattice path. -/
+theorem smallWorld_le_lattice (n : Nat) :
+    smallWorldPath n ≤ latticePath n := by
+  unfold smallWorldPath latticePath; omega
+
+/-- For at least two nodes the small world path is strictly
+    shorter than the lattice path. -/
+theorem smallWorld_shorter (n : Nat) (h : 2 ≤ n) :
+    smallWorldPath n < latticePath n := by
+  unfold smallWorldPath latticePath; omega
+
+/-- The small world path is monotone in the network size. -/
+theorem smallWorldPath_mono (a b : Nat) (h : a ≤ b) :
+    smallWorldPath a ≤ smallWorldPath b := by
+  unfold smallWorldPath; exact Nat.div_le_div_right h
+
+/-- The lattice path is monotone in the network size. -/
+theorem latticePath_mono (a b : Nat) (h : a ≤ b) :
+    latticePath a ≤ latticePath b := by
+  unfold latticePath; exact Nat.div_le_div_right h
+
+/-! ## Problem 21: Firing rate from input, the f-I curve
+
+A neuron fires only when its input current passes the
+rheobase. Above that point the firing rate grows with the
+current: each extra unit of current adds one unit of rate.
+In this textbook model the rheobase is 10 units and the
+firing rate is the current minus the rheobase, with the
+rate staying at zero at or below the rheobase.
+-/
+
+/-- Smallest input current that makes the neuron fire. -/
+def rheobase : Nat := 10
+
+/-- Firing rate for an input current, in spikes per second:
+    the current above the rheobase, or zero below it. -/
+def firingRate (current : Nat) : Nat := current - rheobase
+
+theorem rheobase_eq : rheobase = 10 := rfl
+
+theorem firingRate_eq (i : Nat) : firingRate i = i - 10 := rfl
+
+theorem firingRate_twenty : firingRate 20 = 10 := rfl
+
+theorem firingRate_fifteen : firingRate 15 = 5 := rfl
+
+/-- At or below the rheobase the neuron does not fire. -/
+theorem firingRate_zero_of_le (i : Nat) (h : i ≤ rheobase) :
+    firingRate i = 0 := by
+  unfold firingRate; omega
+
+theorem firingRate_at_rheobase : firingRate rheobase = 0 := rfl
+
+/-- Above the rheobase the neuron fires at a positive rate. -/
+theorem firingRate_pos_of_gt (i : Nat) (h : rheobase < i) :
+    0 < firingRate i := by
+  unfold firingRate; omega
+
+/-- The firing rate is monotone in the input current. -/
+theorem firingRate_mono (a b : Nat) (h : a ≤ b) :
+    firingRate a ≤ firingRate b := by
+  unfold firingRate; omega
+
+/-- Above the rheobase, one more unit of current adds
+    exactly one unit of firing rate. -/
+theorem firingRate_step (i : Nat) (h : rheobase ≤ i) :
+    firingRate (i + 1) = firingRate i + 1 := by
+  unfold firingRate; omega
+
 end Neuroscience.Core

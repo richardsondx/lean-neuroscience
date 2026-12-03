@@ -5,6 +5,11 @@ import Init
 
 Textbook rules for the first gap problems, in Lean core only.
 Every proof in this file is complete.
+
+22. Balance of excitation and inhibition
+23. Retina centre-surround response
+24. Tonotopic map in hearing
+25. Touch receptor density map
 -/
 
 namespace Neuroscience.Core
@@ -923,5 +928,243 @@ theorem firingRate_mono (a b : Nat) (h : a ≤ b) :
 theorem firingRate_step (i : Nat) (h : rheobase ≤ i) :
     firingRate (i + 1) = firingRate i + 1 := by
   unfold firingRate; omega
+
+/-! ## Problem 22: Balance of excitation and inhibition
+
+A circuit stays stable when excitation and inhibition
+balance. In this textbook model the net drive is the
+excitatory count minus the inhibitory count, the circuit
+is balanced exactly when the two counts are equal, an
+excess of excitation gives a positive net drive, and an
+excess of inhibition gives a negative net drive.
+-/
+
+/-- Net drive from `e` excitatory and `i` inhibitory inputs. -/
+def eiNet (e i : Nat) : Int := (e : Int) - (i : Int)
+
+/-- Whether excitation and inhibition are balanced. -/
+def isBalancedEI (e i : Nat) : Prop := e = i
+
+theorem eiNet_eq (e i : Nat) : eiNet e i = (e : Int) - (i : Int) := rfl
+
+theorem balanced_self (n : Nat) : isBalancedEI n n := rfl
+
+theorem balanced_symmetric (e i : Nat) (h : isBalancedEI e i) :
+    isBalancedEI i e := h.symm
+
+/-- A balanced circuit has zero net drive. -/
+theorem eiNet_balanced_zero (e i : Nat) (h : isBalancedEI e i) :
+    eiNet e i = 0 := by
+  unfold eiNet isBalancedEI at *; omega
+
+/-- Balance is exactly the case of zero net drive. -/
+theorem balanced_iff_net_zero (e i : Nat) :
+    isBalancedEI e i ↔ eiNet e i = 0 := by
+  unfold eiNet isBalancedEI; constructor <;> intro h <;> omega
+
+/-- An excess of excitation gives a positive net drive. -/
+theorem eiNet_positive_of_excess (e i : Nat) (h : i < e) :
+    0 < eiNet e i := by
+  unfold eiNet; omega
+
+/-- An excess of inhibition gives a negative net drive. -/
+theorem eiNet_negative_of_excess (e i : Nat) (h : e < i) :
+    eiNet e i < 0 := by
+  unfold eiNet; omega
+
+theorem eiNet_ten_six : eiNet 10 6 = 4 := by
+  unfold eiNet; decide
+
+theorem eiNet_six_ten : eiNet 6 10 = -4 := by
+  unfold eiNet; decide
+
+/-- Adding the same number of excitatory and inhibitory
+    inputs preserves balance. -/
+theorem balanced_add_equal (e i k : Nat) (h : isBalancedEI e i) :
+    isBalancedEI (e + k) (i + k) := by
+  unfold isBalancedEI at *; omega
+
+/-! ## Problem 23: Retina centre-surround response
+
+A retinal ganglion cell is excited by light in the centre
+of its receptive field and inhibited by light in the
+surround. In this textbook model the response is the
+centre light minus the surround light, so uniform light
+gives no response, a bright centre on a dark surround
+gives a positive response, and a dark centre on a bright
+surround gives a negative response.
+-/
+
+/-- Response to centre light `centre` and surround light
+    `surround`, in units. -/
+def centreSurroundResponse (centre surround : Nat) : Int :=
+  (centre : Int) - (surround : Int)
+
+theorem centreSurround_eq (c s : Nat) :
+    centreSurroundResponse c s = (c : Int) - (s : Int) := rfl
+
+/-- Uniform light gives no response: centre and surround cancel. -/
+theorem uniform_light_no_response (n : Nat) :
+    centreSurroundResponse n n = 0 := by
+  unfold centreSurroundResponse; omega
+
+/-- A bright centre on a dark surround gives a positive response. -/
+theorem bright_centre_positive (c s : Nat) (h : s < c) :
+    0 < centreSurroundResponse c s := by
+  unfold centreSurroundResponse; omega
+
+/-- A dark centre on a bright surround gives a negative response. -/
+theorem dark_centre_negative (c s : Nat) (h : c < s) :
+    centreSurroundResponse c s < 0 := by
+  unfold centreSurroundResponse; omega
+
+theorem centreSurround_ten_three : centreSurroundResponse 10 3 = 7 := by
+  unfold centreSurroundResponse; decide
+
+theorem centreSurround_three_ten : centreSurroundResponse 3 10 = -7 := by
+  unfold centreSurroundResponse; decide
+
+/-- Swapping centre and surround reverses the sign of the response. -/
+theorem centreSurround_swap (c s : Nat) :
+    centreSurroundResponse s c = - centreSurroundResponse c s := by
+  unfold centreSurroundResponse; omega
+
+/-- The response is monotone in the centre light. -/
+theorem centreSurround_mono_centre (c₁ c₂ s : Nat) (h : c₁ ≤ c₂) :
+    centreSurroundResponse c₁ s ≤ centreSurroundResponse c₂ s := by
+  unfold centreSurroundResponse; omega
+
+/-- The response falls as the surround light grows. -/
+theorem centreSurround_anti_surround (c s₁ s₂ : Nat) (h : s₁ ≤ s₂) :
+    centreSurroundResponse c s₂ ≤ centreSurroundResponse c s₁ := by
+  unfold centreSurroundResponse; omega
+
+/-! ## Problem 24: Tonotopic map in hearing
+
+The cochlea maps frequency to place: high frequencies
+act at the base, near the start, and low frequencies act
+at the apex, at the far end. In this textbook model the
+frequency level runs from 0 to 100 and the position from
+the base is 100 minus the frequency level, so a higher
+frequency sits strictly closer to the base.
+-/
+
+/-- Position from the base for a frequency level, in units. -/
+def tonotopicPosition (freq : Nat) : Nat := 100 - freq
+
+theorem tonotopicPosition_eq (f : Nat) : tonotopicPosition f = 100 - f := rfl
+
+theorem tonotopicPosition_low : tonotopicPosition 20 = 80 := rfl
+
+theorem tonotopicPosition_high : tonotopicPosition 80 = 20 := rfl
+
+/-- A low frequency acts far from the base, near the apex. -/
+theorem low_freq_near_apex : tonotopicPosition 80 < tonotopicPosition 20 := by
+  unfold tonotopicPosition; omega
+
+/-- A higher frequency sits closer to the base. -/
+theorem higher_freq_closer_to_base (f₁ f₂ : Nat) (h : f₁ < f₂)
+    (h₂ : f₂ ≤ 100) :
+    tonotopicPosition f₂ < tonotopicPosition f₁ := by
+  unfold tonotopicPosition; omega
+
+/-- The map is order reversing: a frequency that is no
+    higher sits no closer to the base. -/
+theorem tonotopicPosition_antitone (f₁ f₂ : Nat) (h : f₁ ≤ f₂)
+    (h₂ : f₂ ≤ 100) :
+    tonotopicPosition f₂ ≤ tonotopicPosition f₁ := by
+  unfold tonotopicPosition; omega
+
+/-- Equal frequencies map to the same place. -/
+theorem tonotopicPosition_congr (f₁ f₂ : Nat) (h : f₁ = f₂) :
+    tonotopicPosition f₁ = tonotopicPosition f₂ := by
+  rw [h]
+
+/-- The highest frequency level maps to the base itself. -/
+theorem tonotopicPosition_top : tonotopicPosition 100 = 0 := rfl
+
+/-- The lowest frequency level maps to the far end. -/
+theorem tonotopicPosition_bottom : tonotopicPosition 0 = 100 := rfl
+
+/-! ## Problem 25: Touch receptor density map
+
+Touch receptors are packed densely where fine touch
+matters and sparsely elsewhere: the fingertip has the
+highest density, the palm less, and the back least. In
+this textbook model the densities per unit area are 100
+at the fingertip, 50 at the palm, and 10 at the back, and
+the two point threshold is 1000 divided by the density,
+so a denser site tells two close points apart.
+-/
+
+/-- Receptor density at the fingertip, per unit area. -/
+def fingertipDensity : Nat := 100
+
+/-- Receptor density at the palm, per unit area. -/
+def palmDensity : Nat := 50
+
+/-- Receptor density at the back, per unit area. -/
+def backDensity : Nat := 10
+
+/-- Density map by site: 0 is the fingertip, 1 is the
+    palm, and any other site is the back. -/
+def touchSiteDensity : Nat → Nat
+  | 0 => fingertipDensity
+  | 1 => palmDensity
+  | _ => backDensity
+
+/-- Two point threshold for a receptor density: the
+    smallest separation, in scaled units, that the site
+    can tell apart. -/
+def twoPointThreshold (density : Nat) : Nat := 1000 / density
+
+theorem fingertipDensity_eq : fingertipDensity = 100 := rfl
+
+theorem palmDensity_eq : palmDensity = 50 := rfl
+
+theorem backDensity_eq : backDensity = 10 := rfl
+
+theorem touchSiteDensity_fingertip : touchSiteDensity 0 = 100 := rfl
+
+theorem touchSiteDensity_palm : touchSiteDensity 1 = 50 := rfl
+
+theorem touchSiteDensity_back : touchSiteDensity 2 = 10 := rfl
+
+/-- The fingertip is the densest of the three sites. -/
+theorem fingertip_densest :
+    backDensity < palmDensity ∧ palmDensity < fingertipDensity := by
+  unfold backDensity palmDensity fingertipDensity
+  constructor <;> omega
+
+/-- Density falls from fingertip to palm to back. -/
+theorem touch_density_falls :
+    touchSiteDensity 2 < touchSiteDensity 1 ∧
+    touchSiteDensity 1 < touchSiteDensity 0 := by
+  constructor <;> decide
+
+theorem twoPointThreshold_fingertip :
+    twoPointThreshold fingertipDensity = 10 := rfl
+
+theorem twoPointThreshold_palm :
+    twoPointThreshold palmDensity = 20 := rfl
+
+theorem twoPointThreshold_back :
+    twoPointThreshold backDensity = 100 := rfl
+
+/-- The densest site has the smallest two point threshold:
+    it tells the closest points apart. -/
+theorem fingertip_threshold_smallest :
+    twoPointThreshold fingertipDensity < twoPointThreshold palmDensity ∧
+    twoPointThreshold palmDensity < twoPointThreshold backDensity := by
+  rw [twoPointThreshold_fingertip, twoPointThreshold_palm,
+    twoPointThreshold_back]
+  constructor <;> omega
+
+/-- A denser site never has a larger two point threshold. -/
+theorem twoPointThreshold_antitone (d₁ d₂ : Nat) (h : d₁ ≤ d₂)
+    (hd : 0 < d₁) :
+    twoPointThreshold d₂ ≤ twoPointThreshold d₁ := by
+  unfold twoPointThreshold
+  exact Nat.div_le_div_left h hd
 
 end Neuroscience.Core

@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-neuroscience.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 37. Other Lean work covers 0. Neither covers (the gap) 13. Total 50.
+Counts: Science in Lean covers 41. Other Lean work covers 0. Neither covers (the gap) 9. Total 50.
 
 Unverified note: Searches found sweeping Lean claims about neuroscience in fringe, self-published sources. None was a checkable public library, so none is counted here.
 
@@ -73,10 +73,10 @@ Unverified note: Searches found sweeping Lean claims about neuroscience in fring
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
 | 37 | Cortical layer input order | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave9, layerFourStage, layerThreeStage, layerFiveStage, layerSixStage, corticalArrival, cortical_layer_input_order, input_layer_is_first, output_layer_is_last, proved |
-| 38 | Hippocampal place cell map | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 39 | Brain wave band order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 40 | Sleep stage cycle order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 41 | Connectivity hub degree | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 38 | Hippocampal place cell map | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-03, placeFieldStart, placeCellCentre, inPlaceField, placeCellCentre_in_field, placeCellCentre_strictMono, inPlaceField_zero_iff, proved |
+| 39 | Brain wave band order | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-03, deltaBandRank, gammaBandRank, deltaUpperHz, betaUpperHz, inAlphaRange, brain_wave_band_order, wave_freq_order, inAlphaRange_iff, proved |
+| 40 | Sleep stage cycle order | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-03, wakeSleepStage, remSleepStage, nextSleepStage, totalSleepMinutes, sleep_stage_cycle_order, nextSleepStage_rem, totalSleepMinutes_mono, proved |
+| 41 | Connectivity hub degree | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-03, hubThreshold, hubNodeDegree, isHub, degreeAfterAdding, hubNode_isHub, isHub_iff, isHub_mono, isHub_after_adding, proved |
 | 42 | Lesion and deficit mapping | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 43 | Development pruning curve | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 

@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-neuroscience.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 45. Other Lean work covers 0. Neither covers (the gap) 5. Total 50.
+Counts: Science in Lean covers 50. Other Lean work covers 0. Neither covers (the gap) 0. Total 50.
 
 Unverified note: Searches found sweeping Lean claims about neuroscience in fringe, self-published sources. None was a checkable public library, so none is counted here.
 
@@ -86,11 +86,11 @@ Unverified note: Searches found sweeping Lean claims about neuroscience in fring
 |---|---|---|---|
 | 44 | Spike sorting cluster count | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-03-wave3, sortedClusterCount, totalSortedSpikes, clusterCountFor, spikesPerCluster, spikesPerCluster_model, clusterCountFor_mono, spikesPerCluster_fits |
 | 45 | EEG source mixing problem | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-03-wave3, eegMix1, eegMix2, eegMix2_ge_mix1, eeg_unmix_second, eeg_unmix_first, eegMix1_mono_first, eegMix2_mono_second |
-| 46 | fMRI blood signal lag | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 47 | Calcium imaging decay kernel | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 48 | Seizure spread pattern | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 49 | Dopamine loss in a Parkinson model | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 50 | Amyloid cascade steps | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 46 | fMRI blood signal lag | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-03-wave5, fmriLagSeconds, boldPeakTime, boldPeakSignal, boldPeak_after_event, boldPeak_lag_constant, boldPeakTime_mono, proved |
+| 47 | Calcium imaging decay kernel | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-03-wave5, calciumSignal, calciumSignal_two, calcium_step_not_increase, calcium_decays, calciumSignal_le_start, proved |
+| 48 | Seizure spread pattern | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-03-wave5, seizureRegionsInvolved, seizureReachStep, seizure_spread_step, seizure_spreads, seizureRegionsInvolved_mono, seizure_spread_outward, proved |
+| 49 | Dopamine loss in a Parkinson model | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-03-wave5, dopamineLevelAt, dopamineLoss, dopamineSymptomThreshold, dopamineLevelAt_antitone, dopamineLevelAt_le_start, dopamine_below_threshold_of_gt, proved |
+| 50 | Amyloid cascade steps | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-03-wave5, appCleavageStep, abetaProductionStep, plaqueFormationStep, tauTangleStep, neuronDeathStep, nextCascadeStep, amyloid_cascade_order, cascade_reaches_neuron_death, proved |
 
 ## Counting rule
 

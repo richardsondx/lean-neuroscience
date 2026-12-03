@@ -2597,4 +2597,294 @@ theorem eegMix2_mono_second (a b₁ b₂ : Nat) (h : b₁ ≤ b₂) :
     eegMix2 a b₁ ≤ eegMix2 a b₂ := by
   unfold eegMix2; omega
 
+/-! ## Problem 46: fMRI blood signal lag
+
+Functional MRI does not measure neural activity directly:
+it measures the blood oxygen signal (BOLD), which follows
+the neural activity with a lag. In this textbook model the
+blood signal peaks 6 seconds after the neural event, so
+the peak time is the event time plus 6 seconds, and the
+lag is the same whatever time the event happens.
+-/
+
+/-- Lag of the blood signal behind neural activity,
+    in seconds. -/
+def fmriLagSeconds : Nat := 6
+
+/-- Time of the blood signal peak for a neural event
+    at time `t`, in seconds. -/
+def boldPeakTime (t : Nat) : Nat := t + fmriLagSeconds
+
+/-- Strength of the blood signal at its peak, in scaled
+    units, for a neural event of the given strength. -/
+def boldPeakSignal (strength : Nat) : Nat := 2 * strength
+
+theorem fmriLagSeconds_eq : fmriLagSeconds = 6 := rfl
+
+theorem boldPeakTime_eq (t : Nat) : boldPeakTime t = t + 6 := rfl
+
+theorem boldPeakTime_ten : boldPeakTime 10 = 16 := rfl
+
+/-- The blood signal peak is strictly after the neural event. -/
+theorem boldPeak_after_event (t : Nat) : t < boldPeakTime t := by
+  unfold boldPeakTime fmriLagSeconds; omega
+
+/-- The lag is always exactly 6 seconds, at any event time. -/
+theorem boldPeak_lag_constant (t : Nat) :
+    boldPeakTime t - t = fmriLagSeconds := by
+  unfold boldPeakTime fmriLagSeconds; omega
+
+/-- A later neural event gives a later blood signal peak. -/
+theorem boldPeakTime_mono (a b : Nat) (h : a ≤ b) :
+    boldPeakTime a ≤ boldPeakTime b := by
+  unfold boldPeakTime; omega
+
+/-- A stronger neural event gives a stronger peak signal. -/
+theorem boldPeakSignal_mono (a b : Nat) (h : a ≤ b) :
+    boldPeakSignal a ≤ boldPeakSignal b := by
+  unfold boldPeakSignal; omega
+
+theorem boldPeakSignal_ten : boldPeakSignal 10 = 20 := rfl
+
+/-! ## Problem 47: Calcium imaging decay kernel
+
+In calcium imaging a fluorescent indicator lights up when
+calcium enters the cell, and the fluorescence then decays
+away as the calcium is cleared. In this textbook model the
+signal starts at 64 units after an event and halves at
+each decay step, giving 32, 16, 8, and so on. The signal
+never rises during the decay and never exceeds its start.
+-/
+
+/-- Calcium fluorescence signal after `n` decay steps,
+    starting from 64 units and halving each step. -/
+def calciumSignal : Nat → Nat
+  | 0 => 64
+  | n + 1 => calciumSignal n / 2
+
+theorem calciumSignal_zero : calciumSignal 0 = 64 := rfl
+
+theorem calciumSignal_one : calciumSignal 1 = 32 := rfl
+
+theorem calciumSignal_two : calciumSignal 2 = 16 := rfl
+
+theorem calciumSignal_three : calciumSignal 3 = 8 := rfl
+
+/-- Each decay step never raises the signal. -/
+theorem calcium_step_not_increase (n : Nat) :
+    calciumSignal (n + 1) ≤ calciumSignal n := by
+  show calciumSignal n / 2 ≤ calciumSignal n
+  exact Nat.div_le_self _ _
+
+/-- The decay strictly lowers the signal at the first step. -/
+theorem calcium_decays : calciumSignal 1 < calciumSignal 0 := by
+  decide
+
+/-- The signal never exceeds its starting value. -/
+theorem calciumSignal_le_start (n : Nat) : calciumSignal n ≤ 64 := by
+  induction n with
+  | zero => exact Nat.le_refl 64
+  | succ k ih =>
+    calc calciumSignal (k + 1) ≤ calciumSignal k :=
+          calcium_step_not_increase k
+      _ ≤ 64 := ih
+
+/-- After three decay steps the signal is at most one
+    eighth of its start: 8 is 64 divided by 8. -/
+theorem calciumSignal_three_le : calciumSignal 3 * 8 = 64 := rfl
+
+/-! ## Problem 48: Seizure spread pattern
+
+A seizure starts at one focus region and spreads to
+neighbouring regions step by step. In this textbook model
+one new region is involved at each spread step, so after
+`n` steps `n + 1` regions are involved (the focus plus the
+`n` regions reached), and a region at spread distance `d`
+from the focus is first reached at step `d`.
+-/
+
+/-- Number of regions involved after `n` spread steps:
+    the focus region plus one new region per step. -/
+def seizureRegionsInvolved (n : Nat) : Nat := n + 1
+
+/-- First step at which a region at spread distance `d`
+    from the focus is reached. -/
+def seizureReachStep (d : Nat) : Nat := d
+
+theorem seizureRegionsInvolved_zero : seizureRegionsInvolved 0 = 1 := rfl
+
+theorem seizureRegionsInvolved_three : seizureRegionsInvolved 3 = 4 := rfl
+
+theorem seizureReachStep_eq (d : Nat) : seizureReachStep d = d := rfl
+
+/-- Each spread step involves exactly one more region. -/
+theorem seizure_spread_step (n : Nat) :
+    seizureRegionsInvolved (n + 1) = seizureRegionsInvolved n + 1 := by
+  unfold seizureRegionsInvolved; omega
+
+/-- The seizure strictly grows at every spread step. -/
+theorem seizure_spreads (n : Nat) :
+    seizureRegionsInvolved n < seizureRegionsInvolved (n + 1) := by
+  rw [seizure_spread_step]; omega
+
+/-- More spread steps never involve fewer regions. -/
+theorem seizureRegionsInvolved_mono (a b : Nat) (h : a ≤ b) :
+    seizureRegionsInvolved a ≤ seizureRegionsInvolved b := by
+  unfold seizureRegionsInvolved; omega
+
+/-- A farther region is reached no earlier than a nearer one. -/
+theorem seizureReachStep_mono (a b : Nat) (h : a ≤ b) :
+    seizureReachStep a ≤ seizureReachStep b := by
+  unfold seizureReachStep; omega
+
+/-- A region at distance 4 is reached after a region at
+    distance 1: the spread moves outward in order. -/
+theorem seizure_spread_outward :
+    seizureReachStep 1 < seizureReachStep 4 := by
+  unfold seizureReachStep; omega
+
+/-! ## Problem 49: Dopamine loss in a Parkinson model
+
+In Parkinson's disease the dopamine producing cells of the
+substantia nigra die off, and the dopamine level falls
+steadily. In this textbook model the level starts at 100
+units and falls by 10 units per year, reaching half its
+start after five years and zero after ten. Motor symptoms
+appear once the level drops below the symptom threshold
+of 50 units.
+-/
+
+/-- Dopamine level after `years` years of loss: 100 units
+    at the start, minus 10 units per year. -/
+def dopamineLevelAt (years : Nat) : Nat := 100 - 10 * years
+
+/-- Total dopamine lost after `years` years. -/
+def dopamineLoss (years : Nat) : Nat := 10 * years
+
+/-- Dopamine level below which motor symptoms appear. -/
+def dopamineSymptomThreshold : Nat := 50
+
+theorem dopamineLevelAt_eq (y : Nat) :
+    dopamineLevelAt y = 100 - 10 * y := rfl
+
+theorem dopamineLevelAt_zero : dopamineLevelAt 0 = 100 := rfl
+
+theorem dopamineLevelAt_five : dopamineLevelAt 5 = 50 := rfl
+
+theorem dopamineLevelAt_ten : dopamineLevelAt 10 = 0 := rfl
+
+theorem dopamineSymptomThreshold_eq : dopamineSymptomThreshold = 50 := rfl
+
+/-- The dopamine level never rises: a later year has a
+    level no larger than an earlier year. -/
+theorem dopamineLevelAt_antitone (a b : Nat) (h : a ≤ b) :
+    dopamineLevelAt b ≤ dopamineLevelAt a := by
+  unfold dopamineLevelAt; omega
+
+/-- The level never exceeds its starting value. -/
+theorem dopamineLevelAt_le_start (y : Nat) : dopamineLevelAt y ≤ 100 := by
+  unfold dopamineLevelAt; omega
+
+/-- After six years the level is below the symptom threshold. -/
+theorem dopamine_below_threshold_at_six :
+    dopamineLevelAt 6 < dopamineSymptomThreshold := by
+  unfold dopamineLevelAt dopamineSymptomThreshold; omega
+
+/-- In any year past the fifth, the level is below the
+    symptom threshold. -/
+theorem dopamine_below_threshold_of_gt (y : Nat) (h : 5 < y) :
+    dopamineLevelAt y < dopamineSymptomThreshold := by
+  unfold dopamineLevelAt dopamineSymptomThreshold; omega
+
+/-- The total loss grows with the years of disease. -/
+theorem dopamineLoss_mono (a b : Nat) (h : a ≤ b) :
+    dopamineLoss a ≤ dopamineLoss b := by
+  unfold dopamineLoss; omega
+
+theorem dopamineLoss_five : dopamineLoss 5 = 50 := rfl
+
+/-! ## Problem 50: Amyloid cascade steps
+
+The amyloid cascade runs in a fixed order of steps: first
+the amyloid precursor protein is cut, then amyloid beta is
+produced, then plaques form, then tau tangles appear, and
+finally neurons die. In this textbook model the five steps
+are numbered 1 to 5 in that order, each step comes after
+the one before it, and the next step after any step but
+the last is the following step number.
+-/
+
+/-- Step number of the precursor protein cut. -/
+def appCleavageStep : Nat := 1
+
+/-- Step number of amyloid beta production. -/
+def abetaProductionStep : Nat := 2
+
+/-- Step number of plaque formation. -/
+def plaqueFormationStep : Nat := 3
+
+/-- Step number of tau tangle formation. -/
+def tauTangleStep : Nat := 4
+
+/-- Step number of neuron death, the last cascade step. -/
+def neuronDeathStep : Nat := 5
+
+/-- Total number of steps in the cascade. -/
+def amyloidCascadeSteps : Nat := 5
+
+/-- The next cascade step after step `s`: the following
+    step, staying at the last step once it is reached. -/
+def nextCascadeStep (s : Nat) : Nat :=
+  if s < amyloidCascadeSteps then s + 1 else s
+
+theorem appCleavageStep_eq : appCleavageStep = 1 := rfl
+
+theorem neuronDeathStep_eq : neuronDeathStep = 5 := rfl
+
+theorem amyloidCascadeSteps_eq : amyloidCascadeSteps = 5 := rfl
+
+/-- The cascade steps run in their fixed order: each step
+    comes strictly before the next one. -/
+theorem amyloid_cascade_order :
+    appCleavageStep < abetaProductionStep ∧
+    abetaProductionStep < plaqueFormationStep ∧
+    plaqueFormationStep < tauTangleStep ∧
+    tauTangleStep < neuronDeathStep := by
+  unfold appCleavageStep abetaProductionStep plaqueFormationStep
+    tauTangleStep neuronDeathStep
+  constructor
+  · omega
+  · constructor
+    · omega
+    · constructor <;> omega
+
+/-- The last step of the cascade is neuron death. -/
+theorem neuronDeath_is_last : neuronDeathStep = amyloidCascadeSteps := rfl
+
+/-- Before the last step, the next step is the following one. -/
+theorem nextCascadeStep_of_lt (s : Nat) (h : s < amyloidCascadeSteps) :
+    nextCascadeStep s = s + 1 := by
+  unfold nextCascadeStep
+  rw [ite_eq_left h]
+
+/-- At the last step the cascade stays at the last step. -/
+theorem nextCascadeStep_last :
+    nextCascadeStep neuronDeathStep = neuronDeathStep := by
+  unfold nextCascadeStep neuronDeathStep amyloidCascadeSteps
+  rw [ite_eq_right (by omega : ¬ (5 : Nat) < 5)]
+
+/-- The cascade never goes backwards: the next step is
+    never before the current step. -/
+theorem nextCascadeStep_ge (s : Nat) : s ≤ nextCascadeStep s := by
+  unfold nextCascadeStep
+  by_cases h : s < amyloidCascadeSteps
+  · rw [ite_eq_left h]; omega
+  · rw [ite_eq_right h]; exact Nat.le_refl s
+
+/-- Four steps on from the first step reach the last step. -/
+theorem cascade_reaches_neuron_death :
+    nextCascadeStep (nextCascadeStep (nextCascadeStep
+      (nextCascadeStep appCleavageStep))) = neuronDeathStep := by
+  decide
+
 end Neuroscience.Core

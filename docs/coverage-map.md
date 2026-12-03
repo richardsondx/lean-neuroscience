@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-neuroscience.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 21. Other Lean work covers 0. Neither covers (the gap) 29. Total 50.
+Counts: Science in Lean covers 25. Other Lean work covers 0. Neither covers (the gap) 25. Total 50.
 
 Unverified note: Searches found sweeping Lean claims about neuroscience in fringe, self-published sources. None was a checkable public library, so none is counted here.
 
@@ -42,15 +42,15 @@ Unverified note: Searches found sweeping Lean claims about neuroscience in fring
 | 19 | Network synchrony threshold | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave5, syncThreshold, isSynchronised, not_synchronised_below, synchronised_at_threshold, synchronised_mono, proved |
 | 20 | Small world path length | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave5, latticePath, smallWorldPath, smallWorld_le_lattice, smallWorld_shorter, smallWorldPath_mono, proved |
 | 21 | Firing rate from input, the f-I curve | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave5, rheobase, firingRate, firingRate_zero_of_le, firingRate_pos_of_gt, firingRate_mono, firingRate_step, proved |
-| 22 | Balance of excitation and inhibition | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 22 | Balance of excitation and inhibition | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave6, eiNet, isBalancedEI, eiNet_balanced_zero, balanced_iff_net_zero, eiNet_positive_of_excess, eiNet_negative_of_excess, balanced_add_equal, proved |
 
 ## Sensory systems (7)
 
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
-| 23 | Retina centre-surround response | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 24 | Tonotopic map in hearing | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 25 | Touch receptor density map | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 23 | Retina centre-surround response | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave6, centreSurroundResponse, uniform_light_no_response, bright_centre_positive, dark_centre_negative, centreSurround_swap, centreSurround_mono_centre, proved |
+| 24 | Tonotopic map in hearing | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave6, tonotopicPosition, tonotopicPosition_low, tonotopicPosition_high, higher_freq_closer_to_base, tonotopicPosition_antitone, proved |
+| 25 | Touch receptor density map | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave6, fingertipDensity, palmDensity, backDensity, touchSiteDensity, twoPointThreshold, fingertip_densest, touch_density_falls, fingertip_threshold_smallest, twoPointThreshold_antitone, proved |
 | 26 | Olfactory receptor code | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 27 | Colour opponent channels | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 28 | Motion direction tuning | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |

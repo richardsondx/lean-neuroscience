@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-neuroscience.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 33. Other Lean work covers 0. Neither covers (the gap) 17. Total 50.
+Counts: Science in Lean covers 37. Other Lean work covers 0. Neither covers (the gap) 13. Total 50.
 
 Unverified note: Searches found sweeping Lean claims about neuroscience in fringe, self-published sources. None was a checkable public library, so none is counted here.
 
@@ -64,15 +64,15 @@ Unverified note: Searches found sweeping Lean claims about neuroscience in fring
 | 31 | Reflex arc path | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave8, reflexDelay, reflexArrival, reflex_arc_path_order, effector_is_last, reflexArrival_after, proved |
 | 32 | Cerebellar error correction | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave8, movementError, correctedMovement, errorAfterTrials, correction_reaches_target, error_step_not_increase, errorAfterTrials_le_start, proved |
 | 33 | Hebbian weight change sign | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave8, hebbianChange, hebbianWeight, hebbianChange_of_pos_pos, hebbianChange_of_pos_neg, hebbian_positive_of_coactive, hebbian_negative_of_opposite, proved |
-| 34 | Long-term potentiation persistence | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 35 | Reward prediction error signal | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 36 | Memory consolidation in sleep | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 34 | Long-term potentiation persistence | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave9, ltpBaselineWeight, ltpPotentiatedWeight, ltpWeightAfter, ltp_persists, ltp_persists_eq, ltp_never_returns, proved |
+| 35 | Reward prediction error signal | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave9, rewardPredictionError, rpe_positive_iff, rpe_zero_of_predicted, rpe_positive_of_better, rpe_negative_of_worse, rpe_swap, proved |
+| 36 | Memory consolidation in sleep | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave9, memoryStrengthStart, consolidationGain, memoryAfterSleep, memoryAfterSleep_step, consolidation_grows, memoryAfterSleep_mono, memoryAfterSleep_ge_start, proved |
 
 ## Brain regions and oscillations (7)
 
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
-| 37 | Cortical layer input order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 37 | Cortical layer input order | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave9, layerFourStage, layerThreeStage, layerFiveStage, layerSixStage, corticalArrival, cortical_layer_input_order, input_layer_is_first, output_layer_is_last, proved |
 | 38 | Hippocampal place cell map | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 39 | Brain wave band order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 40 | Sleep stage cycle order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |

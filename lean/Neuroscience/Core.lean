@@ -18,6 +18,10 @@ Every proof in this file is complete.
 31. Reflex arc path
 32. Cerebellar error correction
 33. Hebbian weight change sign
+34. Long-term potentiation persistence
+35. Reward prediction error signal
+36. Memory consolidation in sleep
+37. Cortical layer input order
 -/
 
 namespace Neuroscience.Core
@@ -1760,5 +1764,244 @@ theorem hebbianWeight_weakens (w pre post : Int)
     hebbianWeight w pre post = w - 10 := by
   unfold hebbianWeight
   rw [hebbianChange_of_pos_neg pre post h₁ h₂]; omega
+
+/-! ## Problem 34: Long-term potentiation persistence
+
+After a brief high frequency stimulation, a synapse stays
+stronger for a long time: long-term potentiation. In this
+textbook model the weight is 10 units before induction,
+jumps to 20 units after induction, and then stays at 20
+units at every later time: the potentiation persists and
+does not decay back to the baseline.
+-/
+
+/-- Synaptic weight before potentiation, in units. -/
+def ltpBaselineWeight : Nat := 10
+
+/-- Synaptic weight after potentiation, in units. -/
+def ltpPotentiatedWeight : Nat := 20
+
+/-- Weight at time `n`: the baseline at time 0, and the
+    potentiated weight at every later time. -/
+def ltpWeightAfter : Nat → Nat
+  | 0 => ltpBaselineWeight
+  | _ + 1 => ltpPotentiatedWeight
+
+theorem ltpWeightAfter_zero : ltpWeightAfter 0 = 10 := rfl
+
+theorem ltpWeightAfter_one : ltpWeightAfter 1 = 20 := rfl
+
+theorem ltpWeightAfter_two : ltpWeightAfter 2 = 20 := rfl
+
+theorem ltpWeightAfter_ten : ltpWeightAfter 10 = 20 := rfl
+
+/-- Potentiation raises the weight above the baseline. -/
+theorem ltp_potentiated_gt_baseline :
+    ltpBaselineWeight < ltpPotentiatedWeight := by
+  unfold ltpBaselineWeight ltpPotentiatedWeight; omega
+
+/-- After induction the weight is the potentiated weight. -/
+theorem ltp_persists (n : Nat) : ltpWeightAfter (n + 1) = 20 := rfl
+
+/-- The potentiated weight is the same at any two later
+    times: it persists without decay. -/
+theorem ltp_persists_eq (m n : Nat) :
+    ltpWeightAfter (m + 1) = ltpWeightAfter (n + 1) := by
+  rw [ltp_persists, ltp_persists]
+
+/-- Potentiation strictly raises the weight at the first step. -/
+theorem ltp_raises_weight : ltpWeightAfter 0 < ltpWeightAfter 1 := by
+  decide
+
+/-- The weight never falls below its baseline. -/
+theorem ltpWeightAfter_ge_baseline (n : Nat) :
+    ltpBaselineWeight ≤ ltpWeightAfter n := by
+  cases n with
+  | zero => exact Nat.le_refl _
+  | succ k => rw [ltp_persists]; unfold ltpBaselineWeight; omega
+
+/-- Once potentiated, the weight never returns to baseline. -/
+theorem ltp_never_returns (n : Nat) :
+    ltpBaselineWeight < ltpWeightAfter (n + 1) := by
+  rw [ltp_persists]; unfold ltpBaselineWeight; omega
+
+/-! ## Problem 35: Reward prediction error signal
+
+Dopamine neurons signal the reward prediction error: the
+reward received minus the reward predicted. A better than
+expected reward gives a positive signal, a worse than
+expected reward gives a negative signal, and a fully
+predicted reward gives no signal at all.
+-/
+
+/-- Reward prediction error: received minus predicted,
+    in units. -/
+def rewardPredictionError (received predicted : Int) : Int :=
+  received - predicted
+
+theorem rewardPredictionError_eq (r p : Int) :
+    rewardPredictionError r p = r - p := rfl
+
+/-- A fully predicted reward gives no signal. -/
+theorem rpe_zero_of_predicted (r : Int) :
+    rewardPredictionError r r = 0 := by
+  unfold rewardPredictionError; omega
+
+/-- A better than expected reward gives a positive signal. -/
+theorem rpe_positive_of_better (r p : Int) (h : p < r) :
+    0 < rewardPredictionError r p := by
+  unfold rewardPredictionError; omega
+
+/-- A worse than expected reward gives a negative signal. -/
+theorem rpe_negative_of_worse (r p : Int) (h : r < p) :
+    rewardPredictionError r p < 0 := by
+  unfold rewardPredictionError; omega
+
+/-- The signal is positive exactly when the reward beats
+    the prediction. -/
+theorem rpe_positive_iff (r p : Int) :
+    0 < rewardPredictionError r p ↔ p < r := by
+  unfold rewardPredictionError; constructor <;> intro h <;> omega
+
+theorem rpe_ten_four : rewardPredictionError 10 4 = 6 := by
+  unfold rewardPredictionError; decide
+
+theorem rpe_four_ten : rewardPredictionError 4 10 = -6 := by
+  unfold rewardPredictionError; decide
+
+/-- Swapping received and predicted reverses the sign. -/
+theorem rpe_swap (r p : Int) :
+    rewardPredictionError p r = - rewardPredictionError r p := by
+  unfold rewardPredictionError; omega
+
+/-- A larger reward, at a fixed prediction, gives a
+    signal at least as large. -/
+theorem rpe_mono_received (r₁ r₂ p : Int) (h : r₁ ≤ r₂) :
+    rewardPredictionError r₁ p ≤ rewardPredictionError r₂ p := by
+  unfold rewardPredictionError; omega
+
+/-! ## Problem 36: Memory consolidation in sleep
+
+During sleep a new memory is consolidated: its strength
+grows and it becomes stable. In this textbook model a
+memory starts at 50 units and each sleep cycle adds 10
+units of strength, so strength grows with each cycle,
+never falls, and after three cycles it reaches 80 units.
+-/
+
+/-- Memory strength before sleep, in units. -/
+def memoryStrengthStart : Nat := 50
+
+/-- Strength gained per sleep cycle, in units. -/
+def consolidationGain : Nat := 10
+
+/-- Memory strength after `n` sleep cycles. -/
+def memoryAfterSleep (n : Nat) : Nat :=
+  memoryStrengthStart + n * consolidationGain
+
+theorem memoryAfterSleep_eq (n : Nat) :
+    memoryAfterSleep n = 50 + 10 * n := by
+  unfold memoryAfterSleep memoryStrengthStart consolidationGain; omega
+
+theorem memoryAfterSleep_zero : memoryAfterSleep 0 = 50 := rfl
+
+theorem memoryAfterSleep_one : memoryAfterSleep 1 = 60 := rfl
+
+theorem memoryAfterSleep_three : memoryAfterSleep 3 = 80 := rfl
+
+theorem memoryAfterSleep_step (n : Nat) :
+    memoryAfterSleep (n + 1) = memoryAfterSleep n + 10 := by
+  unfold memoryAfterSleep memoryStrengthStart consolidationGain; omega
+
+/-- Each sleep cycle strictly strengthens the memory. -/
+theorem consolidation_grows (n : Nat) :
+    memoryAfterSleep n < memoryAfterSleep (n + 1) := by
+  rw [memoryAfterSleep_step]; omega
+
+/-- Memory strength is monotone in the number of cycles. -/
+theorem memoryAfterSleep_mono (a b : Nat) (h : a ≤ b) :
+    memoryAfterSleep a ≤ memoryAfterSleep b := by
+  unfold memoryAfterSleep memoryStrengthStart consolidationGain; omega
+
+/-- After any positive number of cycles the memory is
+    stronger than at the start. -/
+theorem memoryAfterSleep_gt_start (n : Nat) (h : 0 < n) :
+    memoryStrengthStart < memoryAfterSleep n := by
+  unfold memoryAfterSleep memoryStrengthStart consolidationGain; omega
+
+/-- Consolidation never weakens the memory: the strength
+    after sleep is at least the starting strength. -/
+theorem memoryAfterSleep_ge_start (n : Nat) :
+    memoryStrengthStart ≤ memoryAfterSleep n := by
+  unfold memoryAfterSleep memoryStrengthStart consolidationGain; omega
+
+/-! ## Problem 37: Cortical layer input order
+
+Thalamic input to the cortex arrives first at layer 4,
+the input layer. From there the signal passes to layer 3,
+then to layer 5, and then to layer 6. The layers are
+reached in that fixed order, so layer 4 is reached first
+and layer 6 last. In this textbook model each stage adds
+1 time unit, so the whole path takes 4 time units.
+-/
+
+/-- Stage index of layer 4, the cortical input layer. -/
+def layerFourStage : Nat := 0
+
+/-- Stage index of layer 3 in the input order. -/
+def layerThreeStage : Nat := 1
+
+/-- Stage index of layer 5 in the input order. -/
+def layerFiveStage : Nat := 2
+
+/-- Stage index of layer 6 in the input order. -/
+def layerSixStage : Nat := 3
+
+/-- Number of stages in the cortical input path. -/
+def corticalStageCount : Nat := 4
+
+/-- Arrival time at a stage, for a signal entering the
+    cortex at time `t`, with 1 time unit per stage. -/
+def corticalArrival (t stage : Nat) : Nat := t + stage
+
+theorem layerFourStage_eq : layerFourStage = 0 := rfl
+
+theorem layerSixStage_eq : layerSixStage = 3 := rfl
+
+theorem corticalStageCount_eq : corticalStageCount = 4 := rfl
+
+/-- The layers are reached in input order: layer 4 first,
+    then layer 3, then layer 5, then layer 6. -/
+theorem cortical_layer_input_order :
+    layerFourStage < layerThreeStage ∧ layerThreeStage < layerFiveStage ∧
+    layerFiveStage < layerSixStage := by
+  unfold layerFourStage layerThreeStage layerFiveStage layerSixStage
+  constructor
+  · omega
+  · constructor <;> omega
+
+/-- Layer 4 is the first layer reached: its stage is 0. -/
+theorem input_layer_is_first : layerFourStage = 0 := rfl
+
+/-- Layer 6 is the last layer reached. -/
+theorem output_layer_is_last :
+    layerSixStage + 1 = corticalStageCount := rfl
+
+theorem corticalArrival_eq (t s : Nat) : corticalArrival t s = t + s := rfl
+
+/-- Layer 4 is reached before layer 6 from the same start. -/
+theorem layer_four_before_layer_six (t : Nat) :
+    corticalArrival t layerFourStage < corticalArrival t layerSixStage := by
+  unfold corticalArrival layerFourStage layerSixStage; omega
+
+/-- A later stage is never reached earlier. -/
+theorem corticalArrival_mono (t s₁ s₂ : Nat) (h : s₁ ≤ s₂) :
+    corticalArrival t s₁ ≤ corticalArrival t s₂ := by
+  unfold corticalArrival; omega
+
+/-- The last stage is reached strictly after the input arrives. -/
+theorem corticalArrival_last_after (t : Nat) :
+    t < corticalArrival t layerSixStage := by
+  unfold corticalArrival layerSixStage; omega
 
 end Neuroscience.Core

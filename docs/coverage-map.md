@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-neuroscience.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 29. Other Lean work covers 0. Neither covers (the gap) 21. Total 50.
+Counts: Science in Lean covers 33. Other Lean work covers 0. Neither covers (the gap) 17. Total 50.
 
 Unverified note: Searches found sweeping Lean claims about neuroscience in fringe, self-published sources. None was a checkable public library, so none is counted here.
 
@@ -60,10 +60,10 @@ Unverified note: Searches found sweeping Lean claims about neuroscience in fring
 
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
-| 30 | Motor unit size order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 31 | Reflex arc path | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 32 | Cerebellar error correction | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 33 | Hebbian weight change sign | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 30 | Motor unit size order | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave8, motorUnitSize, motor_unit_size_order, recruitment_threshold_order, recruited_large_implies_small, proved |
+| 31 | Reflex arc path | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave8, reflexDelay, reflexArrival, reflex_arc_path_order, effector_is_last, reflexArrival_after, proved |
+| 32 | Cerebellar error correction | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave8, movementError, correctedMovement, errorAfterTrials, correction_reaches_target, error_step_not_increase, errorAfterTrials_le_start, proved |
+| 33 | Hebbian weight change sign | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave8, hebbianChange, hebbianWeight, hebbianChange_of_pos_pos, hebbianChange_of_pos_neg, hebbian_positive_of_coactive, hebbian_negative_of_opposite, proved |
 | 34 | Long-term potentiation persistence | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 35 | Reward prediction error signal | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 36 | Memory consolidation in sleep | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |

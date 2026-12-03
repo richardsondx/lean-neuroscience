@@ -563,4 +563,182 @@ theorem transmitterAfter_le_start (n : Nat) : transmitterAfter n ≤ 80 := by
           transmitter_step_not_increase k
       _ ≤ 80 := ih
 
+/-! ## Problem 14: Short-term facilitation and depression
+
+At some synapses repeated spikes make the next response
+bigger for a short time: facilitation. At others repeated
+spikes make the next response smaller: depression. In this
+textbook model a facilitating response starts at 5 units
+and grows by 5 units per spike, while a depressing response
+starts at 64 units and halves at each spike.
+-/
+
+/-- Facilitating response amplitude after `n` spikes. -/
+def facilitatedResponse (n : Nat) : Nat := 5 * (n + 1)
+
+/-- Depressing response amplitude after `n` spikes,
+    starting from 64 units and halving each spike. -/
+def depressedResponse : Nat → Nat
+  | 0 => 64
+  | n + 1 => depressedResponse n / 2
+
+theorem facilitatedResponse_zero : facilitatedResponse 0 = 5 := rfl
+
+theorem facilitatedResponse_one : facilitatedResponse 1 = 10 := rfl
+
+theorem facilitatedResponse_step (n : Nat) :
+    facilitatedResponse (n + 1) = facilitatedResponse n + 5 := by
+  unfold facilitatedResponse; omega
+
+theorem facilitated_grows (n : Nat) :
+    facilitatedResponse n < facilitatedResponse (n + 1) := by
+  rw [facilitatedResponse_step]; omega
+
+theorem depressedResponse_zero : depressedResponse 0 = 64 := rfl
+
+theorem depressedResponse_one : depressedResponse 1 = 32 := rfl
+
+theorem depressed_step_not_increase (n : Nat) :
+    depressedResponse (n + 1) ≤ depressedResponse n := by
+  show depressedResponse n / 2 ≤ depressedResponse n
+  exact Nat.div_le_self _ _
+
+theorem depressedResponse_le_start (n : Nat) : depressedResponse n ≤ 64 := by
+  induction n with
+  | zero => exact Nat.le_refl 64
+  | succ k ih =>
+    calc depressedResponse (k + 1) ≤ depressedResponse k :=
+          depressed_step_not_increase k
+      _ ≤ 64 := ih
+
+/-! ## Problem 15: Spike timing dependent plasticity window
+
+A synapse strengthens when the presynaptic spike comes
+just before the postsynaptic spike, and weakens when the
+order is reversed. The change only happens inside a timing
+window of 20 milliseconds. In this textbook model a
+pre-before-post timing inside the window gives +10 units
+and a post-before-pre timing gives -10 units, with the
+sign set by the order alone.
+-/
+
+/-- Half width of the STDP timing window, in milliseconds. -/
+def stdpWindowMs : Nat := 20
+
+/-- Weight change for a spike timing difference `dt`
+    (pre time minus post convention here: positive means
+    pre before post), in units. -/
+def stdpChange (dt : Int) : Int :=
+  if 0 < dt then 10 else if dt < 0 then -10 else 0
+
+/-- Whether a timing difference lies inside the window. -/
+def inStdpWindow (dt : Int) : Prop := dt.natAbs ≤ stdpWindowMs
+
+theorem stdpWindow_eq : stdpWindowMs = 20 := rfl
+
+theorem stdpChange_of_pos (dt : Int) (h : 0 < dt) : stdpChange dt = 10 := by
+  unfold stdpChange
+  rw [ite_eq_left h]
+
+theorem stdpChange_of_neg (dt : Int) (h : dt < 0) : stdpChange dt = -10 := by
+  unfold stdpChange
+  rw [ite_eq_right (by omega : ¬ (0 : Int) < dt), ite_eq_left h]
+
+theorem stdpChange_zero : stdpChange 0 = 0 := by
+  unfold stdpChange
+  rw [ite_eq_right (by omega : ¬ (0 : Int) < 0),
+    ite_eq_right (by omega : ¬ (0 : Int) < 0)]
+
+theorem stdpChange_five : stdpChange 5 = 10 := by
+  exact stdpChange_of_pos 5 (by omega)
+
+theorem stdpChange_neg_five : stdpChange (-5) = -10 := by
+  exact stdpChange_of_neg (-5) (by omega)
+
+theorem inWindow_twenty : inStdpWindow 20 := by
+  unfold inStdpWindow stdpWindowMs; decide
+
+theorem not_inWindow_twentyone : ¬ inStdpWindow 21 := by
+  unfold inStdpWindow stdpWindowMs; decide
+
+/-! ## Problem 16: Feedforward and feedback motifs
+
+In a feedforward motif the signal flows one way through a
+chain and never returns: the motif has no loops. In a
+feedback motif the signal returns to an earlier node, so
+the motif has a loop and the returning signal arrives
+later than the feedforward signal over the same chain.
+In this textbook model each hop costs 2 time units and a
+feedback return adds 5 extra time units.
+-/
+
+/-- Delay of a feedforward chain of `hops` hops. -/
+def feedforwardDelay (hops : Nat) : Nat := hops * 2
+
+/-- Delay around a feedback loop of `hops` hops. -/
+def feedbackDelay (hops : Nat) : Nat := hops * 2 + 5
+
+/-- Number of loops in a feedforward motif. -/
+def feedforwardLoops : Nat := 0
+
+/-- Number of loops in a feedback motif. -/
+def feedbackLoops : Nat := 1
+
+theorem feedforwardDelay_zero : feedforwardDelay 0 = 0 := rfl
+
+theorem feedforwardDelay_step (n : Nat) :
+    feedforwardDelay (n + 1) = feedforwardDelay n + 2 := by
+  unfold feedforwardDelay; omega
+
+theorem feedforwardLoops_zero : feedforwardLoops = 0 := rfl
+
+theorem feedbackLoops_pos : 0 < feedbackLoops := by
+  unfold feedbackLoops; omega
+
+theorem feedback_has_more_loops : feedforwardLoops < feedbackLoops := by
+  unfold feedforwardLoops feedbackLoops; omega
+
+theorem feedbackDelay_eq (n : Nat) :
+    feedbackDelay n = feedforwardDelay n + 5 := by
+  unfold feedbackDelay feedforwardDelay; omega
+
+theorem feedback_arrives_later (n : Nat) :
+    feedforwardDelay n < feedbackDelay n := by
+  rw [feedbackDelay_eq]; omega
+
+/-! ## Problem 17: Lateral inhibition sharpens a signal
+
+A neuron inhibits its neighbours, so each neuron's output
+is its own input minus its neighbour's input. A peak neuron
+with a weak neighbour keeps a positive output, a flank
+neuron next to the peak is pushed negative, and the gap
+between peak and flank outputs is twice the gap between
+their inputs: the contrast is sharpened.
+-/
+
+/-- Output of a neuron with self input `self` whose
+    neighbour has input `neighbor`, in units. -/
+def lateralOutput (self neighbor : Nat) : Int :=
+  (self : Int) - (neighbor : Int)
+
+theorem lateralOutput_eq (a b : Nat) :
+    lateralOutput a b = (a : Int) - (b : Int) := rfl
+
+theorem lateralOutput_self (n : Nat) : lateralOutput n n = 0 := by
+  unfold lateralOutput; omega
+
+theorem peak_output_positive : lateralOutput 10 4 = 6 := by
+  unfold lateralOutput; decide
+
+theorem flank_output_negative : lateralOutput 4 10 = -6 := by
+  unfold lateralOutput; decide
+
+theorem lateralOutput_mono_self (a₁ a₂ b : Nat) (h : a₁ ≤ a₂) :
+    lateralOutput a₁ b ≤ lateralOutput a₂ b := by
+  unfold lateralOutput; omega
+
+theorem contrast_sharpened (a b : Nat) :
+    lateralOutput a b - lateralOutput b a = 2 * ((a : Int) - (b : Int)) := by
+  unfold lateralOutput; omega
+
 end Neuroscience.Core

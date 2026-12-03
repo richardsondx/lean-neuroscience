@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-neuroscience.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 13. Other Lean work covers 0. Neither covers (the gap) 37. Total 50.
+Counts: Science in Lean covers 17. Other Lean work covers 0. Neither covers (the gap) 33. Total 50.
 
 Unverified note: Searches found sweeping Lean claims about neuroscience in fringe, self-published sources. None was a checkable public library, so none is counted here.
 
@@ -29,15 +29,15 @@ Unverified note: Searches found sweeping Lean claims about neuroscience in fring
 | 11 | Synaptic delay timing | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave3, synapticDelayMs, chainDelay, synapticArrival, chainDelay_add, synapticArrival_after, proved |
 | 12 | Excitatory and inhibitory signs | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave3, excitatoryEffect, inhibitoryEffect, netSynapticEffect, net_positive_iff, equal_inputs_cancel, proved |
 | 13 | Neurotransmitter clearance | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave3, transmitterAfter, transmitterAfter_two, transmitter_step_not_increase, transmitterAfter_le_start, proved |
-| 14 | Short-term facilitation and depression | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 15 | Spike timing dependent plasticity window | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 14 | Short-term facilitation and depression | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave4, facilitatedResponse, depressedResponse, facilitatedResponse_step, facilitated_grows, depressed_step_not_increase, depressedResponse_le_start |
+| 15 | Spike timing dependent plasticity window | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave4, stdpWindowMs, stdpChange, inStdpWindow, stdpChange_of_pos, stdpChange_of_neg, stdpChange_zero, inWindow_twenty |
 
 ## Circuits and networks (7)
 
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
-| 16 | Feedforward and feedback motifs | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 17 | Lateral inhibition sharpens a signal | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 16 | Feedforward and feedback motifs | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave4, feedforwardDelay, feedbackDelay, feedforwardLoops, feedbackLoops, feedback_has_more_loops, feedback_arrives_later |
+| 17 | Lateral inhibition sharpens a signal | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-02-wave4, lateralOutput, lateralOutput_self, peak_output_positive, flank_output_negative, lateralOutput_mono_self, contrast_sharpened |
 | 18 | Oscillation from an inhibition loop | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 19 | Network synchrony threshold | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 20 | Small world path length | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |

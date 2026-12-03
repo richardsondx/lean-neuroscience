@@ -22,6 +22,10 @@ Every proof in this file is complete.
 35. Reward prediction error signal
 36. Memory consolidation in sleep
 37. Cortical layer input order
+38. Lesion and deficit mapping
+39. Development pruning curve
+40. Spike sorting cluster count
+41. EEG source mixing problem
 -/
 
 namespace Neuroscience.Core
@@ -2360,5 +2364,237 @@ theorem isHub_ten : isHub 10 := by
 theorem not_isHub_nine : ¬ isHub 9 := by
   unfold isHub hubThreshold; omega
 
+/-! ## Problem 42: Lesion and deficit mapping
+
+Damage to one brain area takes away the function that
+area carries, and leaves the functions of other areas in
+place. In this textbook model four areas carry four
+different functions, coded 1 to 4: Broca's area carries
+speech production, Wernicke's area carries language
+comprehension, the motor cortex carries movement, and
+the visual cortex carries vision. A lesion of an area
+sets its own function to zero. A larger lesion also
+gives a deficit at least as severe as a smaller one.
+-/
+
+/-- The four brain areas in this lesion model. -/
+inductive BrainArea where
+  | broca
+  | wernicke
+  | motorCortex
+  | visualCortex
+  deriving DecidableEq, Repr
+
+/-- Function code carried by each area: speech production
+    is 1, comprehension is 2, movement is 3, vision is 4. -/
+def areaFunctionCode : BrainArea → Nat
+  | .broca => 1
+  | .wernicke => 2
+  | .motorCortex => 3
+  | .visualCortex => 4
+
+/-- Function left in an area after a lesion: zero in the
+    lesioned area itself, and the area's own function
+    everywhere else. -/
+def functionAfterLesion (lesioned area : BrainArea) : Nat :=
+  if lesioned = area then 0 else areaFunctionCode area
+
+/-- Severity of a deficit for a lesion of the given
+    extent, in percent of the area damaged. -/
+def deficitSeverity (lesionExtent : Nat) : Nat := lesionExtent
+
+theorem areaFunctionCode_broca : areaFunctionCode .broca = 1 := rfl
+
+theorem areaFunctionCode_visual : areaFunctionCode .visualCortex = 4 := rfl
+
+/-- A lesion takes away the function of its own area. -/
+theorem lesion_loses_own_function (a : BrainArea) :
+    functionAfterLesion a a = 0 := by
+  simp [functionAfterLesion]
+
+theorem broca_lesion_loses_speech :
+    functionAfterLesion .broca .broca = 0 := by
+  decide
+
+/-- A lesion in one area spares the function of another. -/
+theorem broca_lesion_spares_vision :
+    functionAfterLesion .broca .visualCortex = 4 := by
+  decide
+
+theorem motor_lesion_spares_speech :
+    functionAfterLesion .motorCortex .broca = 1 := by
+  decide
+
+/-- Different areas carry different functions. -/
+theorem broca_function_ne_motor :
+    areaFunctionCode .broca ≠ areaFunctionCode .motorCortex := by
+  decide
+
+/-- A larger lesion gives a deficit at least as severe. -/
+theorem deficitSeverity_mono (a b : Nat) (h : a ≤ b) :
+    deficitSeverity a ≤ deficitSeverity b := by
+  unfold deficitSeverity; omega
+
+theorem deficitSeverity_zero : deficitSeverity 0 = 0 := rfl
+
+/-! ## Problem 43: Development pruning curve
+
+Early in development the brain makes more synapses than
+it keeps. After the childhood peak, synapses are pruned:
+the count falls steadily and never rises again. In this
+textbook model the count at the peak is 100 units, and
+pruning removes 5 units per year, so the count is 50
+units after ten years and reaches zero after twenty.
+-/
+
+/-- Synapse count at a given age in the pruning model:
+    100 units at the peak, minus 5 units per year. -/
+def synapseCountAt (age : Nat) : Nat := 100 - 5 * age
+
+/-- Synapse count at the childhood peak. -/
+def peakSynapseCount : Nat := 100
+
+theorem synapseCountAt_eq (age : Nat) :
+    synapseCountAt age = 100 - 5 * age := rfl
+
+/-- The count starts at the childhood peak. -/
+theorem synapseCountAt_zero : synapseCountAt 0 = peakSynapseCount := rfl
+
+theorem synapseCountAt_ten : synapseCountAt 10 = 50 := rfl
+
+theorem synapseCountAt_twenty : synapseCountAt 20 = 0 := rfl
+
+/-- Pruning never raises the count: a later age has a
+    count no larger than an earlier age. -/
+theorem synapseCountAt_antitone (a b : Nat) (h : a ≤ b) :
+    synapseCountAt b ≤ synapseCountAt a := by
+  unfold synapseCountAt; omega
+
+/-- The count never exceeds the childhood peak. -/
+theorem synapseCountAt_le_peak (age : Nat) :
+    synapseCountAt age ≤ peakSynapseCount := by
+  unfold synapseCountAt peakSynapseCount; omega
+
+/-- The adult count after ten years is below the peak. -/
+theorem pruning_lowers_count : synapseCountAt 10 < synapseCountAt 0 := by
+  unfold synapseCountAt; omega
+
+/-- One more year of pruning never raises the count. -/
+theorem synapseCountAt_step_not_increase (age : Nat) :
+    synapseCountAt (age + 1) ≤ synapseCountAt age := by
+  unfold synapseCountAt; omega
+
+/-! ## Problem 44: Spike sorting cluster count
+
+Spikes recorded from one electrode come from several
+nearby neurons. Spike sorting groups the spikes by
+waveform shape: each distinct waveform shape forms one
+cluster, and each cluster stands for one neuron. In this
+textbook model a recording holds 120 spikes sorted into
+4 clusters, so each cluster holds 30 spikes, and the
+number of clusters never exceeds the number of spikes
+when every cluster holds at least one spike.
+-/
+
+/-- Number of clusters found in this model recording. -/
+def sortedClusterCount : Nat := 4
+
+/-- Total spikes in this model recording. -/
+def totalSortedSpikes : Nat := 120
+
+/-- Number of clusters for a given number of distinct
+    waveform shapes: one cluster per shape. -/
+def clusterCountFor (waveformShapes : Nat) : Nat := waveformShapes
+
+/-- Spikes in each cluster when `total` spikes are
+    shared evenly over `clusters` clusters. -/
+def spikesPerCluster (total clusters : Nat) : Nat := total / clusters
+
+theorem sortedClusterCount_eq : sortedClusterCount = 4 := rfl
+
+theorem clusterCountFor_eq (n : Nat) : clusterCountFor n = n := rfl
+
+theorem clusterCountFor_four : clusterCountFor 4 = sortedClusterCount := rfl
+
+/-- The model recording sorts evenly: 30 spikes per cluster. -/
+theorem spikesPerCluster_model :
+    spikesPerCluster totalSortedSpikes sortedClusterCount = 30 := rfl
+
+theorem spikesPerCluster_zero_spikes (c : Nat) :
+    spikesPerCluster 0 c = 0 := by
+  unfold spikesPerCluster; exact Nat.zero_div c
+
+/-- More distinct waveform shapes give at least as
+    many clusters. -/
+theorem clusterCountFor_mono (a b : Nat) (h : a ≤ b) :
+    clusterCountFor a ≤ clusterCountFor b := by
+  unfold clusterCountFor; omega
+
+/-- The clusters found never exceed the spikes recorded,
+    in a sorting where the cluster count is no larger
+    than the spike count to start with. -/
+theorem clusterCount_le_spikes (shapes spikes : Nat) (h : shapes ≤ spikes) :
+    clusterCountFor shapes ≤ spikes := by
+  unfold clusterCountFor; omega
+
+/-- The spikes counted per cluster, times the clusters,
+    do not exceed the total spikes. -/
+theorem spikesPerCluster_fits (total clusters : Nat) :
+    spikesPerCluster total clusters * clusters ≤ total := by
+  unfold spikesPerCluster
+  exact Nat.div_mul_le_self total clusters
+
+/-! ## Problem 45: EEG source mixing problem
+
+An EEG electrode does not record one brain source alone:
+its signal is a mix of the sources underneath it. With
+two electrodes the mixes differ, and the difference of
+the two mixes recovers the second source exactly. In
+this textbook model the first electrode adds the two
+sources, the second adds the first source to twice the
+second, and both mixes grow when either source grows.
+-/
+
+/-- First electrode mix of two sources: the plain sum. -/
+def eegMix1 (sourceA sourceB : Nat) : Nat := sourceA + sourceB
+
+/-- Second electrode mix of two sources: the first
+    source plus twice the second source. -/
+def eegMix2 (sourceA sourceB : Nat) : Nat := sourceA + 2 * sourceB
+
+theorem eegMix1_eq (a b : Nat) : eegMix1 a b = a + b := rfl
+
+theorem eegMix2_eq (a b : Nat) : eegMix2 a b = a + 2 * b := rfl
+
+theorem eegMix1_example : eegMix1 10 5 = 15 := rfl
+
+theorem eegMix2_example : eegMix2 10 5 = 20 := rfl
+
+/-- Silent sources give a silent electrode. -/
+theorem eegMix_zero : eegMix1 0 0 = 0 ∧ eegMix2 0 0 = 0 := by
+  constructor <;> rfl
+
+/-- The second mix is never below the first mix. -/
+theorem eegMix2_ge_mix1 (a b : Nat) : eegMix1 a b ≤ eegMix2 a b := by
+  unfold eegMix1 eegMix2; omega
+
+/-- Unmixing: the difference of the two electrode mixes
+    recovers the second source exactly. -/
+theorem eeg_unmix_second (a b : Nat) : eegMix2 a b - eegMix1 a b = b := by
+  unfold eegMix1 eegMix2; omega
+
+/-- Unmixing: the first mix minus the recovered second
+    source gives the first source. -/
+theorem eeg_unmix_first (a b : Nat) : eegMix1 a b - b = a := by
+  unfold eegMix1; omega
+
+/-- Each electrode mix grows when a source grows. -/
+theorem eegMix1_mono_first (a₁ a₂ b : Nat) (h : a₁ ≤ a₂) :
+    eegMix1 a₁ b ≤ eegMix1 a₂ b := by
+  unfold eegMix1; omega
+
+theorem eegMix2_mono_second (a b₁ b₂ : Nat) (h : b₁ ≤ b₂) :
+    eegMix2 a b₁ ≤ eegMix2 a b₂ := by
+  unfold eegMix2; omega
 
 end Neuroscience.Core

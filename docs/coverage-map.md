@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-neuroscience.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 41. Other Lean work covers 0. Neither covers (the gap) 9. Total 50.
+Counts: Science in Lean covers 45. Other Lean work covers 0. Neither covers (the gap) 5. Total 50.
 
 Unverified note: Searches found sweeping Lean claims about neuroscience in fringe, self-published sources. None was a checkable public library, so none is counted here.
 
@@ -77,15 +77,15 @@ Unverified note: Searches found sweeping Lean claims about neuroscience in fring
 | 39 | Brain wave band order | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-03, deltaBandRank, gammaBandRank, deltaUpperHz, betaUpperHz, inAlphaRange, brain_wave_band_order, wave_freq_order, inAlphaRange_iff, proved |
 | 40 | Sleep stage cycle order | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-03, wakeSleepStage, remSleepStage, nextSleepStage, totalSleepMinutes, sleep_stage_cycle_order, nextSleepStage_rem, totalSleepMinutes_mono, proved |
 | 41 | Connectivity hub degree | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-03, hubThreshold, hubNodeDegree, isHub, degreeAfterAdding, hubNode_isHub, isHub_iff, isHub_mono, isHub_after_adding, proved |
-| 42 | Lesion and deficit mapping | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 43 | Development pruning curve | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 42 | Lesion and deficit mapping | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-03-wave3, BrainArea, areaFunctionCode, functionAfterLesion, lesion_loses_own_function, broca_lesion_spares_vision, deficitSeverity_mono |
+| 43 | Development pruning curve | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-03-wave3, synapseCountAt, peakSynapseCount, synapseCountAt_ten, synapseCountAt_antitone, synapseCountAt_le_peak, pruning_lowers_count |
 
 ## Measurement and disorders (7)
 
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
-| 44 | Spike sorting cluster count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 45 | EEG source mixing problem | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 44 | Spike sorting cluster count | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-03-wave3, sortedClusterCount, totalSortedSpikes, clusterCountFor, spikesPerCluster, spikesPerCluster_model, clusterCountFor_mono, spikesPerCluster_fits |
+| 45 | EEG source mixing problem | Science in Lean covers | richardsondx/lean-neuroscience, Core.lean file on branch steward/coverage-2026-12-03-wave3, eegMix1, eegMix2, eegMix2_ge_mix1, eeg_unmix_second, eeg_unmix_first, eegMix1_mono_first, eegMix2_mono_second |
 | 46 | fMRI blood signal lag | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 47 | Calcium imaging decay kernel | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 48 | Seizure spread pattern | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |

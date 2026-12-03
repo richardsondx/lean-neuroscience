@@ -2004,4 +2004,361 @@ theorem corticalArrival_last_after (t : Nat) :
     t < corticalArrival t layerSixStage := by
   unfold corticalArrival layerSixStage; omega
 
+/-! ## Problem 38: Hippocampal place cell map
+
+Hippocampal place cells each fire when the animal is in
+one small region of its environment, the cell's place
+field. Together the fields tile the environment, so each
+location falls in exactly one field and the active cell
+gives a map of position. In this textbook model each
+field is 10 units wide: field `cell` starts at
+`cell * 10`, and its centre, where the cell fires most
+strongly, is 5 units later.
+-/
+
+/-- Width of one place field, in position units. -/
+def placeFieldWidth : Nat := 10
+
+/-- Start position of the place field of cell `cell`. -/
+def placeFieldStart (cell : Nat) : Nat := cell * 10
+
+/-- Centre of the place field of cell `cell`, where the
+    cell fires most strongly. -/
+def placeCellCentre (cell : Nat) : Nat := cell * 10 + 5
+
+/-- A position is in a cell's place field when it lies
+    from the field start up to, but not including, the
+    next field start. -/
+def inPlaceField (cell pos : Nat) : Prop :=
+  placeFieldStart cell ≤ pos ∧ pos < placeFieldStart cell + 10
+
+theorem placeFieldWidth_eq : placeFieldWidth = 10 := rfl
+
+theorem placeFieldStart_zero : placeFieldStart 0 = 0 := rfl
+
+theorem placeFieldStart_one : placeFieldStart 1 = 10 := rfl
+
+theorem placeCellCentre_zero : placeCellCentre 0 = 5 := rfl
+
+theorem placeCellCentre_one : placeCellCentre 1 = 15 := rfl
+
+theorem placeCellCentre_two : placeCellCentre 2 = 25 := rfl
+
+theorem placeFieldStart_eq (cell : Nat) :
+    placeFieldStart cell = cell * placeFieldWidth := rfl
+
+/-- Field starts grow with the cell index: a later cell
+    covers a later part of the environment. -/
+theorem placeFieldStart_mono (a b : Nat) (h : a ≤ b) :
+    placeFieldStart a ≤ placeFieldStart b := by
+  unfold placeFieldStart; omega
+
+/-- Centres grow with the cell index, strictly. -/
+theorem placeCellCentre_strictMono (a b : Nat) (h : a < b) :
+    placeCellCentre a < placeCellCentre b := by
+  unfold placeCellCentre; omega
+
+/-- A cell's centre lies inside its own place field. -/
+theorem placeCellCentre_in_field (cell : Nat) :
+    inPlaceField cell (placeCellCentre cell) := by
+  unfold inPlaceField placeFieldStart placeCellCentre
+  constructor <;> omega
+
+/-- The first field holds exactly the positions below 10. -/
+theorem inPlaceField_zero_iff (pos : Nat) :
+    inPlaceField 0 pos ↔ pos < 10 := by
+  unfold inPlaceField placeFieldStart
+  constructor
+  · intro h
+    have h₂ := h.2
+    omega
+  · intro h
+    constructor <;> omega
+
+/-- The centre of the next field is one field width
+    after the centre of this field. -/
+theorem placeCellCentre_step (cell : Nat) :
+    placeCellCentre (cell + 1) = placeCellCentre cell + 10 := by
+  unfold placeCellCentre; omega
+
+/-- A position at a field start is in that field. -/
+theorem placeFieldStart_in_field (cell : Nat) :
+    inPlaceField cell (placeFieldStart cell) := by
+  unfold inPlaceField
+  constructor <;> omega
+
+/-! ## Problem 39: Brain wave band order
+
+Brain waves are sorted into bands by frequency, slowest
+to fastest: delta (up to 4 Hz), theta (up to 8 Hz),
+alpha (up to 13 Hz), and beta (up to 30 Hz), with gamma
+above beta. The bands keep this fixed order, so a faster
+band always has a higher rank and a higher upper
+frequency than a slower band.
+-/
+
+/-- Rank of the delta band, the slowest band. -/
+def deltaBandRank : Nat := 0
+
+/-- Rank of the theta band. -/
+def thetaBandRank : Nat := 1
+
+/-- Rank of the alpha band in the band order. -/
+def alphaBandRank : Nat := 2
+
+/-- Rank of the beta band. -/
+def betaBandRank : Nat := 3
+
+/-- Rank of the gamma band, the fastest band. -/
+def gammaBandRank : Nat := 4
+
+/-- Upper frequency of the delta band, in hertz. -/
+def deltaUpperHz : Nat := 4
+
+/-- Upper frequency of the theta band, in hertz. -/
+def thetaUpperHz : Nat := 8
+
+/-- Upper frequency of the alpha band, in hertz. -/
+def alphaUpperHz : Nat := 13
+
+/-- Upper frequency of the beta band, in hertz. -/
+def betaUpperHz : Nat := 30
+
+/-- A frequency lies in the alpha range when it is
+    above the theta upper bound and at most the alpha
+    upper bound. -/
+def inAlphaRange (freq : Nat) : Prop :=
+  thetaUpperHz < freq ∧ freq ≤ alphaUpperHz
+
+theorem deltaUpperHz_eq : deltaUpperHz = 4 := rfl
+
+theorem alphaUpperHz_eq : alphaUpperHz = 13 := rfl
+
+theorem betaUpperHz_eq : betaUpperHz = 30 := rfl
+
+/-- The bands keep their order: delta, then theta, then
+    alpha, then beta, then gamma. -/
+theorem brain_wave_band_order :
+    deltaBandRank < thetaBandRank ∧ thetaBandRank < alphaBandRank ∧
+    alphaBandRank < betaBandRank ∧ betaBandRank < gammaBandRank := by
+  unfold deltaBandRank thetaBandRank alphaBandRank betaBandRank gammaBandRank
+  constructor
+  · omega
+  · constructor
+    · omega
+    · constructor <;> omega
+
+/-- Delta is the slowest band: its rank is 0. -/
+theorem delta_is_slowest : deltaBandRank = 0 := rfl
+
+/-- Gamma is the fastest band: it ranks after beta. -/
+theorem gamma_is_fastest : betaBandRank < gammaBandRank := by
+  unfold betaBandRank gammaBandRank; omega
+
+/-- The upper frequencies grow in the same order as
+    the bands: delta, then theta, then alpha, then beta. -/
+theorem wave_freq_order :
+    deltaUpperHz < thetaUpperHz ∧ thetaUpperHz < alphaUpperHz ∧
+    alphaUpperHz < betaUpperHz := by
+  unfold deltaUpperHz thetaUpperHz alphaUpperHz betaUpperHz
+  constructor
+  · omega
+  · constructor <;> omega
+
+/-- Ten hertz lies in the alpha range. -/
+theorem inAlphaRange_ten : inAlphaRange 10 := by
+  unfold inAlphaRange thetaUpperHz alphaUpperHz
+  constructor <;> omega
+
+/-- The alpha range is exactly the frequencies above
+    8 hertz and at most 13 hertz. -/
+theorem inAlphaRange_iff (freq : Nat) :
+    inAlphaRange freq ↔ 8 < freq ∧ freq ≤ 13 := by
+  unfold inAlphaRange thetaUpperHz alphaUpperHz
+  constructor
+  · intro h
+    have h₁ := h.1
+    have h₂ := h.2
+    constructor <;> omega
+  · intro h
+    have h₁ := h.1
+    have h₂ := h.2
+    constructor <;> omega
+
+/-- Four hertz is not in the alpha range: it is a
+    delta frequency. -/
+theorem not_inAlphaRange_four : ¬ inAlphaRange 4 := by
+  unfold inAlphaRange thetaUpperHz
+  intro h
+  have h₁ := h.1
+  omega
+
+/-! ## Problem 40: Sleep stage cycle order
+
+Sleep runs in cycles through a fixed stage order: wake,
+then light sleep (stage N1), then stage N2, then deep
+sleep (stage N3), then rapid eye movement sleep (REM).
+After REM the cycle starts again at wake. In this
+textbook model one full cycle takes about 90 minutes,
+and the stages are always visited in this order.
+-/
+
+/-- Stage index of wake in the sleep cycle. -/
+def wakeSleepStage : Nat := 0
+
+/-- Stage index of light sleep, stage N1. -/
+def n1SleepStage : Nat := 1
+
+/-- Stage index of stage N2. -/
+def n2SleepStage : Nat := 2
+
+/-- Stage index of deep sleep, stage N3. -/
+def n3SleepStage : Nat := 3
+
+/-- Stage index of REM sleep, the last stage. -/
+def remSleepStage : Nat := 4
+
+/-- Number of stages in one sleep cycle. -/
+def sleepCycleStages : Nat := 5
+
+/-- Length of one sleep cycle, in minutes. -/
+def sleepCycleMinutes : Nat := 90
+
+/-- The stage after stage `s` in the cycle: the next
+    stage, or wake again after REM. -/
+def nextSleepStage (s : Nat) : Nat :=
+  if s < 4 then s + 1 else 0
+
+/-- Total sleep time after `n` full cycles, in minutes. -/
+def totalSleepMinutes (cycles : Nat) : Nat :=
+  cycles * sleepCycleMinutes
+
+theorem wakeSleepStage_eq : wakeSleepStage = 0 := rfl
+
+theorem remSleepStage_eq : remSleepStage = 4 := rfl
+
+theorem sleepCycleMinutes_eq : sleepCycleMinutes = 90 := rfl
+
+theorem totalSleepMinutes_three : totalSleepMinutes 3 = 270 := rfl
+
+/-- The stages are visited in cycle order: wake, then
+    N1, then N2, then N3, then REM. -/
+theorem sleep_stage_cycle_order :
+    wakeSleepStage < n1SleepStage ∧ n1SleepStage < n2SleepStage ∧
+    n2SleepStage < n3SleepStage ∧ n3SleepStage < remSleepStage := by
+  unfold wakeSleepStage n1SleepStage n2SleepStage n3SleepStage remSleepStage
+  constructor
+  · omega
+  · constructor
+    · omega
+    · constructor <;> omega
+
+/-- Wake is the first stage of the cycle. -/
+theorem wake_is_first : wakeSleepStage = 0 := rfl
+
+/-- REM is the last stage: one step after it the
+    cycle count is complete. -/
+theorem rem_is_last : remSleepStage + 1 = sleepCycleStages := rfl
+
+/-- Before REM, the next stage is the following stage. -/
+theorem nextSleepStage_of_lt (s : Nat) (h : s < 4) :
+    nextSleepStage s = s + 1 := by
+  unfold nextSleepStage
+  split <;> omega
+
+theorem nextSleepStage_wake : nextSleepStage wakeSleepStage = n1SleepStage := by
+  decide
+
+/-- After REM the cycle starts again at wake. -/
+theorem nextSleepStage_rem : nextSleepStage remSleepStage = wakeSleepStage := by
+  decide
+
+/-- Total sleep time grows with the number of cycles. -/
+theorem totalSleepMinutes_mono (a b : Nat) (h : a ≤ b) :
+    totalSleepMinutes a ≤ totalSleepMinutes b := by
+  unfold totalSleepMinutes sleepCycleMinutes; omega
+
+/-- Each extra cycle adds 90 minutes of sleep. -/
+theorem totalSleepMinutes_step (n : Nat) :
+    totalSleepMinutes (n + 1) = totalSleepMinutes n + 90 := by
+  unfold totalSleepMinutes sleepCycleMinutes; omega
+
+/-! ## Problem 41: Connectivity hub degree
+
+In a brain connectivity network, a node's degree is its
+number of connections. A hub is a node with an unusually
+high degree: in this textbook model a node counts as a
+hub when its degree is at least 10. A typical node has
+degree 4, while a hub node here has degree 25, so the
+hub holds far more connections than a typical node, and
+adding connections can never take hub status away.
+-/
+
+/-- Degree at or above which a node counts as a hub. -/
+def hubThreshold : Nat := 10
+
+/-- Degree of the hub node in this model network. -/
+def hubNodeDegree : Nat := 25
+
+/-- Degree of a typical node in this model network. -/
+def typicalNodeDegree : Nat := 4
+
+/-- A node with the given degree is a hub when its
+    degree reaches the hub threshold. -/
+def isHub (degree : Nat) : Prop := hubThreshold ≤ degree
+
+/-- Degree of a node after `added` new connections
+    are added to a node of degree `degree`. -/
+def degreeAfterAdding (degree added : Nat) : Nat := degree + added
+
+theorem hubThreshold_eq : hubThreshold = 10 := rfl
+
+theorem hubNodeDegree_eq : hubNodeDegree = 25 := rfl
+
+theorem typicalNodeDegree_eq : typicalNodeDegree = 4 := rfl
+
+theorem degreeAfterAdding_eq (d a : Nat) :
+    degreeAfterAdding d a = d + a := rfl
+
+/-- The hub node holds more connections than a
+    typical node. -/
+theorem hub_degree_gt_typical : typicalNodeDegree < hubNodeDegree := by
+  unfold typicalNodeDegree hubNodeDegree; omega
+
+/-- The hub node is a hub. -/
+theorem hubNode_isHub : isHub hubNodeDegree := by
+  unfold isHub hubNodeDegree hubThreshold; omega
+
+/-- A typical node is not a hub. -/
+theorem typicalNode_not_hub : ¬ isHub typicalNodeDegree := by
+  unfold isHub typicalNodeDegree hubThreshold
+  omega
+
+/-- A node is a hub exactly when its degree is at
+    least 10. -/
+theorem isHub_iff (degree : Nat) : isHub degree ↔ 10 ≤ degree := by
+  unfold isHub hubThreshold
+  constructor <;> intro h <;> omega
+
+/-- Hub status is monotone: a node with a degree at
+    least that of a hub is also a hub. -/
+theorem isHub_mono (d e : Nat) (h : d ≤ e) (hd : isHub d) : isHub e := by
+  unfold isHub hubThreshold at *
+  omega
+
+/-- Adding connections to a hub keeps it a hub. -/
+theorem isHub_after_adding (d a : Nat) (hd : isHub d) :
+    isHub (degreeAfterAdding d a) := by
+  unfold degreeAfterAdding
+  exact isHub_mono d (d + a) (by omega) hd
+
+/-- A node of degree 10 is a hub, and a node of
+    degree 9 is not. -/
+theorem isHub_ten : isHub 10 := by
+  unfold isHub hubThreshold; omega
+
+theorem not_isHub_nine : ¬ isHub 9 := by
+  unfold isHub hubThreshold; omega
+
+
 end Neuroscience.Core

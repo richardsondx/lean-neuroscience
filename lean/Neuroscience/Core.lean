@@ -14,6 +14,10 @@ Every proof in this file is complete.
 27. Colour opponent channels
 28. Motion direction tuning
 29. Sensory adaptation decay
+30. Motor unit size order
+31. Reflex arc path
+32. Cerebellar error correction
+33. Hebbian weight change sign
 -/
 
 namespace Neuroscience.Core
@@ -1397,5 +1401,364 @@ theorem adaptedResponse_le_start (n : Nat) : adaptedResponse n ≤ 96 := by
 /-- After enough steps the response falls below half its start. -/
 theorem adaptedResponse_two_below_half :
     adaptedResponse 2 < adaptedResponse 0 / 2 + 1 := by decide
+
+/-! ## Problem 30: Motor unit size order
+
+Motor units are recruited in size order, the size
+principle: the smallest units, with the fewest fibres and
+the smallest force, are recruited first, then medium
+units, then the largest units last. In this textbook
+model the small unit has size 10 and force 10, the medium
+unit has size 50 and force 50, and the large unit has
+size 100 and force 100, and the drive needed to recruit
+a unit grows with its size, so a drive that recruits a
+large unit has already recruited the small one.
+-/
+
+/-- Size of the small motor unit, in fibres. -/
+def smallUnitSize : Nat := 10
+
+/-- Size of the medium motor unit, in fibres. -/
+def mediumUnitSize : Nat := 50
+
+/-- Size of the large motor unit, in fibres. -/
+def largeUnitSize : Nat := 100
+
+/-- Size by recruitment rank: 0 is small, 1 is medium,
+    and any later rank is large. -/
+def motorUnitSize : Nat → Nat
+  | 0 => smallUnitSize
+  | 1 => mediumUnitSize
+  | _ => largeUnitSize
+
+/-- Drive needed to recruit a unit of the given size:
+    the threshold equals the size in this model. -/
+def recruitmentThreshold (size : Nat) : Nat := size
+
+/-- Whether a unit of the given size is recruited at
+    the given drive. -/
+def isRecruited (size drive : Nat) : Prop :=
+  recruitmentThreshold size ≤ drive
+
+theorem smallUnitSize_eq : smallUnitSize = 10 := rfl
+
+theorem mediumUnitSize_eq : mediumUnitSize = 50 := rfl
+
+theorem largeUnitSize_eq : largeUnitSize = 100 := rfl
+
+theorem motorUnitSize_small : motorUnitSize 0 = 10 := rfl
+
+theorem motorUnitSize_medium : motorUnitSize 1 = 50 := rfl
+
+theorem motorUnitSize_large : motorUnitSize 2 = 100 := rfl
+
+/-- Sizes rise in recruitment order: small, then medium,
+    then large. -/
+theorem motor_unit_size_order :
+    smallUnitSize < mediumUnitSize ∧ mediumUnitSize < largeUnitSize := by
+  unfold smallUnitSize mediumUnitSize largeUnitSize
+  constructor <;> omega
+
+/-- Recruitment thresholds rise with size. -/
+theorem recruitment_threshold_order :
+    recruitmentThreshold smallUnitSize < recruitmentThreshold mediumUnitSize ∧
+    recruitmentThreshold mediumUnitSize < recruitmentThreshold largeUnitSize := by
+  unfold recruitmentThreshold smallUnitSize mediumUnitSize largeUnitSize
+  constructor <;> omega
+
+/-- A larger unit needs at least as much drive to recruit. -/
+theorem recruitmentThreshold_mono (s₁ s₂ : Nat) (h : s₁ ≤ s₂) :
+    recruitmentThreshold s₁ ≤ recruitmentThreshold s₂ := by
+  unfold recruitmentThreshold; exact h
+
+/-- If a drive recruits a large unit, it recruits the
+    small unit too: small units come first. -/
+theorem recruited_large_implies_small (drive : Nat)
+    (h : isRecruited largeUnitSize drive) :
+    isRecruited smallUnitSize drive := by
+  unfold isRecruited recruitmentThreshold largeUnitSize smallUnitSize at *
+  omega
+
+/-- If a drive recruits a medium unit, it recruits the
+    small unit too. -/
+theorem recruited_medium_implies_small (drive : Nat)
+    (h : isRecruited mediumUnitSize drive) :
+    isRecruited smallUnitSize drive := by
+  unfold isRecruited recruitmentThreshold mediumUnitSize smallUnitSize at *
+  omega
+
+/-- A drive below the small threshold recruits no unit:
+    the small unit itself is not recruited. -/
+theorem not_recruited_below_small (drive : Nat)
+    (h : drive < recruitmentThreshold smallUnitSize) :
+    ¬ isRecruited smallUnitSize drive := by
+  unfold isRecruited; omega
+
+/-- The small unit is recruited at its own threshold. -/
+theorem small_recruited_at_threshold :
+    isRecruited smallUnitSize (recruitmentThreshold smallUnitSize) := by
+  unfold isRecruited; exact Nat.le_refl _
+
+/-! ## Problem 31: Reflex arc path
+
+A reflex follows a fixed path: a sensory neuron carries
+the signal in, an interneuron passes it on in the cord,
+a motor neuron carries it out, and the effector muscle
+responds. The stages come in that order, so the signal
+reaches the sensory stage first and the effector last.
+In this textbook model the arc has 4 stages and each
+stage adds 1 time unit, so the whole arc takes 4 units
+and a longer arc takes longer.
+-/
+
+/-- Stage index of the sensory neuron in the reflex arc. -/
+def sensoryStage : Nat := 0
+
+/-- Stage index of the interneuron in the reflex arc. -/
+def interneuronStage : Nat := 1
+
+/-- Stage index of the motor neuron in the reflex arc. -/
+def motorStage : Nat := 2
+
+/-- Stage index of the effector in the reflex arc. -/
+def effectorStage : Nat := 3
+
+/-- Number of stages in the reflex arc. -/
+def reflexArcLength : Nat := 4
+
+/-- Delay per stage of the reflex arc, in time units. -/
+def reflexStageDelay : Nat := 1
+
+/-- Total delay of an arc with `n` stages. -/
+def reflexDelay (n : Nat) : Nat := n * reflexStageDelay
+
+/-- Arrival time at the effector for a signal entering
+    the arc at time `t`. -/
+def reflexArrival (t : Nat) : Nat := t + reflexDelay reflexArcLength
+
+theorem sensoryStage_eq : sensoryStage = 0 := rfl
+
+theorem effectorStage_eq : effectorStage = 3 := rfl
+
+theorem reflexArcLength_eq : reflexArcLength = 4 := rfl
+
+/-- The stages come in path order: sensory, then
+    interneuron, then motor, then effector. -/
+theorem reflex_arc_path_order :
+    sensoryStage < interneuronStage ∧ interneuronStage < motorStage ∧
+    motorStage < effectorStage := by
+  unfold sensoryStage interneuronStage motorStage effectorStage
+  constructor
+  · omega
+  · constructor <;> omega
+
+/-- The effector is the last stage of the arc. -/
+theorem effector_is_last :
+    effectorStage + 1 = reflexArcLength := rfl
+
+theorem reflexDelay_eq (n : Nat) : reflexDelay n = n := by
+  unfold reflexDelay reflexStageDelay; omega
+
+theorem reflexDelay_arc : reflexDelay reflexArcLength = 4 := rfl
+
+theorem reflexArrival_eq (t : Nat) : reflexArrival t = t + 4 := rfl
+
+/-- The response comes strictly after the stimulus. -/
+theorem reflexArrival_after (t : Nat) : t < reflexArrival t := by
+  rw [reflexArrival_eq]; omega
+
+/-- A longer arc takes longer: delays grow with stages. -/
+theorem reflexDelay_mono (a b : Nat) (h : a ≤ b) :
+    reflexDelay a ≤ reflexDelay b := by
+  rw [reflexDelay_eq, reflexDelay_eq]; exact h
+
+/-- A one stage arc is faster than the full four stage arc. -/
+theorem short_arc_faster : reflexDelay 1 < reflexDelay reflexArcLength := by
+  unfold reflexArcLength
+  rw [reflexDelay_eq, reflexDelay_eq]; omega
+
+/-! ## Problem 32: Cerebellar error correction
+
+The cerebellum compares the intended movement with the
+actual movement and uses the error, intended minus
+actual, to correct the next movement. Adding the full
+error to the actual movement reaches the target exactly.
+Over repeated trials the remaining error falls: in this
+textbook model the error starts at 80 units and halves
+on each corrected trial, so it never rises and the first
+correction already cuts it in half.
+-/
+
+/-- Movement error: intended minus actual, in units. -/
+def movementError (intended actual : Int) : Int := intended - actual
+
+/-- Corrected movement: actual movement plus the error. -/
+def correctedMovement (intended actual : Int) : Int :=
+  actual + movementError intended actual
+
+/-- Error left after `n` corrected trials, starting from
+    80 units and halving each trial. -/
+def errorAfterTrials : Nat → Nat
+  | 0 => 80
+  | n + 1 => errorAfterTrials n / 2
+
+theorem movementError_eq (i a : Int) :
+    movementError i a = i - a := rfl
+
+/-- No error when the movement matches the intention. -/
+theorem movementError_self (x : Int) : movementError x x = 0 := by
+  unfold movementError; omega
+
+/-- Overshooting gives a negative error. -/
+theorem movementError_negative_of_overshoot (i a : Int) (h : a > i) :
+    movementError i a < 0 := by
+  unfold movementError; omega
+
+/-- Undershooting gives a positive error. -/
+theorem movementError_positive_of_undershoot (i a : Int) (h : a < i) :
+    0 < movementError i a := by
+  unfold movementError; omega
+
+/-- Correcting by the full error reaches the target. -/
+theorem correction_reaches_target (i a : Int) :
+    correctedMovement i a = i := by
+  unfold correctedMovement movementError; omega
+
+theorem errorAfterTrials_zero : errorAfterTrials 0 = 80 := rfl
+
+theorem errorAfterTrials_one : errorAfterTrials 1 = 40 := rfl
+
+theorem errorAfterTrials_two : errorAfterTrials 2 = 20 := rfl
+
+theorem errorAfterTrials_three : errorAfterTrials 3 = 10 := rfl
+
+/-- Each corrected trial never raises the error. -/
+theorem error_step_not_increase (n : Nat) :
+    errorAfterTrials (n + 1) ≤ errorAfterTrials n := by
+  show errorAfterTrials n / 2 ≤ errorAfterTrials n
+  exact Nat.div_le_self _ _
+
+/-- The first correction strictly cuts the error. -/
+theorem error_correction_reduces : errorAfterTrials 1 < errorAfterTrials 0 := by
+  decide
+
+/-- The error never exceeds its starting value. -/
+theorem errorAfterTrials_le_start (n : Nat) : errorAfterTrials n ≤ 80 := by
+  induction n with
+  | zero => exact Nat.le_refl 80
+  | succ k ih =>
+    calc errorAfterTrials (k + 1) ≤ errorAfterTrials k :=
+          error_step_not_increase k
+      _ ≤ 80 := ih
+
+/-! ## Problem 33: Hebbian weight change sign
+
+Hebb's rule: cells that fire together wire together.
+When the presynaptic and postsynaptic cells are active
+with the same sign, the weight change is positive and
+the synapse strengthens. When they are active with
+opposite signs, the weight change is negative and the
+synapse weakens. When either cell is silent, there is
+no change. In this textbook model the change is +10
+units in the strengthening case and -10 in the weakening
+case, and the new weight is the old weight plus the change.
+-/
+
+/-- Hebbian weight change for presynaptic activity `pre`
+    and postsynaptic activity `post`, in units. -/
+def hebbianChange (pre post : Int) : Int :=
+  if 0 < pre then
+    (if 0 < post then 10 else if post < 0 then -10 else 0)
+  else if pre < 0 then
+    (if 0 < post then -10 else if post < 0 then 10 else 0)
+  else 0
+
+/-- New synaptic weight after a Hebbian update. -/
+def hebbianWeight (weight pre post : Int) : Int :=
+  weight + hebbianChange pre post
+
+/-- Two positively active cells strengthen the synapse. -/
+theorem hebbianChange_of_pos_pos (pre post : Int)
+    (h₁ : 0 < pre) (h₂ : 0 < post) :
+    hebbianChange pre post = 10 := by
+  unfold hebbianChange
+  rw [ite_eq_left h₁, ite_eq_left h₂]
+
+/-- Two negatively active cells strengthen the synapse:
+    the signs agree, so the change is positive. -/
+theorem hebbianChange_of_neg_neg (pre post : Int)
+    (h₁ : pre < 0) (h₂ : post < 0) :
+    hebbianChange pre post = 10 := by
+  unfold hebbianChange
+  rw [ite_eq_right (by omega : ¬ (0 : Int) < pre), ite_eq_left h₁,
+    ite_eq_right (by omega : ¬ (0 : Int) < post), ite_eq_left h₂]
+
+/-- Opposite signs weaken the synapse. -/
+theorem hebbianChange_of_pos_neg (pre post : Int)
+    (h₁ : 0 < pre) (h₂ : post < 0) :
+    hebbianChange pre post = -10 := by
+  unfold hebbianChange
+  rw [ite_eq_left h₁, ite_eq_right (by omega : ¬ (0 : Int) < post),
+    ite_eq_left h₂]
+
+theorem hebbianChange_of_neg_pos (pre post : Int)
+    (h₁ : pre < 0) (h₂ : 0 < post) :
+    hebbianChange pre post = -10 := by
+  unfold hebbianChange
+  rw [ite_eq_right (by omega : ¬ (0 : Int) < pre), ite_eq_left h₁,
+    ite_eq_left h₂]
+
+/-- A silent presynaptic cell gives no change. -/
+theorem hebbianChange_of_pre_zero (post : Int) :
+    hebbianChange 0 post = 0 := by
+  unfold hebbianChange
+  rw [ite_eq_right (by omega : ¬ (0 : Int) < 0),
+    ite_eq_right (by omega : ¬ (0 : Int) < 0)]
+
+/-- A silent postsynaptic cell gives no change. -/
+theorem hebbianChange_of_post_zero (pre : Int) :
+    hebbianChange pre 0 = 0 := by
+  unfold hebbianChange
+  by_cases h₁ : 0 < pre
+  · rw [ite_eq_left h₁, ite_eq_right (by omega : ¬ (0 : Int) < 0),
+      ite_eq_right (by omega : ¬ (0 : Int) < 0)]
+  · by_cases h₂ : pre < 0
+    · rw [ite_eq_right h₁, ite_eq_left h₂,
+        ite_eq_right (by omega : ¬ (0 : Int) < 0),
+        ite_eq_right (by omega : ¬ (0 : Int) < 0)]
+    · have h₃ : pre = 0 := by omega
+      rw [h₃]; exact hebbianChange_of_pre_zero 0
+
+theorem hebbianChange_five_five : hebbianChange 5 5 = 10 := by
+  exact hebbianChange_of_pos_pos 5 5 (by omega) (by omega)
+
+theorem hebbianChange_five_neg : hebbianChange 5 (-5) = -10 := by
+  exact hebbianChange_of_pos_neg 5 (-5) (by omega) (by omega)
+
+/-- The sign rule: coactive cells give a positive change. -/
+theorem hebbian_positive_of_coactive (pre post : Int)
+    (h₁ : 0 < pre) (h₂ : 0 < post) :
+    0 < hebbianChange pre post := by
+  rw [hebbianChange_of_pos_pos pre post h₁ h₂]; omega
+
+/-- Opposite activity gives a negative change. -/
+theorem hebbian_negative_of_opposite (pre post : Int)
+    (h₁ : 0 < pre) (h₂ : post < 0) :
+    hebbianChange pre post < 0 := by
+  rw [hebbianChange_of_pos_neg pre post h₁ h₂]; omega
+
+/-- A strengthening update raises the weight by 10. -/
+theorem hebbianWeight_strengthens (w pre post : Int)
+    (h₁ : 0 < pre) (h₂ : 0 < post) :
+    hebbianWeight w pre post = w + 10 := by
+  unfold hebbianWeight
+  rw [hebbianChange_of_pos_pos pre post h₁ h₂]
+
+/-- A weakening update lowers the weight by 10. -/
+theorem hebbianWeight_weakens (w pre post : Int)
+    (h₁ : 0 < pre) (h₂ : post < 0) :
+    hebbianWeight w pre post = w - 10 := by
+  unfold hebbianWeight
+  rw [hebbianChange_of_pos_neg pre post h₁ h₂]; omega
 
 end Neuroscience.Core
